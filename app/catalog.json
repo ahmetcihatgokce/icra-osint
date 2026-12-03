@@ -130,6 +130,18 @@
     "limit": "İlan numarası ve dosya numarasını ayırın. Portal erişimi kesintili olabilir."
   },
   {
+    "id": 19,
+    "person": "Tüzel kişi",
+    "group": "Kamu kurumları ve yazışma",
+    "name": "DETSİS – Devlet Teşkilatı Merkezi Kayıt Sistemi",
+    "url": "https://detsis.gov.tr/",
+    "access": [
+      "Ücretsiz"
+    ],
+    "purpose": "Kamu kurum ve birimlerinin resmî adını, DETSİS numarasını ve teşkilat yapısını araştırın. İİK m. 89/1 haciz ihbarnamesi, müzekkere ve diğer icra yazışmalarında doğru kamu kurumunu ve birimini belirlemek için yararlanın.",
+    "limit": "Açık kurum sorgusu içindir; yetkili işlemler ve web servis erişimi ayrı yetki gerektirebilir. Adres ve KEP bilgilerini mevcutsa kontrol edin, gerektiğinde kurumdan doğrulayın. Kurum kaydı borçlunun alacağını veya haczedilebilir bir hakkını tek başına kanıtlamaz."
+  },
+  {
     "id": 14,
     "person": "Gerçek kişi",
     "group": "Dosya erişimi",
