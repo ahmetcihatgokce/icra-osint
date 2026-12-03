@@ -23,7 +23,7 @@ const stages = [
   }
 ],
     risk: "Aynı alacak için açık takip veya kısmi ödeme varken tam tutar üzerinden yeni takip açılması mükerrer ya da fazla talep itirazına yol açabilir.",
-    refs: [["İİK m.50, 58", iik], ["TBK · temerrüt ve zamanaşımı", "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6098.pdf"]]
+    refs: [["İİK m.50, 58", iik], ["TBK · temerrüt ve zamanaşımı", "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6098.pdf"], ["ETBİS – Kayıtlı site sorgulama","https://etbis.ticaret.gov.tr/tr/SiteSorgulama"], ["2004 sayılı İcra ve İflas Kanunu (İİK)","https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3"], ["Türkiye Noterler Birliği – e-Tespit","https://e-tespit.org.tr/etespit-frontend/"]]
   },
   {
     title: "Takip yolunu seçme",
@@ -44,7 +44,7 @@ const stages = [
   }
 ],
     risk: "Genel haciz, kambiyo ve tahliye yollarının itiraz mercileri, süreleri ve itirazın etkileri farklıdır. Bir yolun takvimini diğerine taşımayın.",
-    refs: [["İİK m.32, 45, 58–66, 167–170/a, 269 vd.", iik]]
+    refs: [["İİK m.32, 45, 58–66, 167–170/a, 269 vd.", iik], ["2004 sayılı İcra ve İflas Kanunu (İİK)","https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3"]]
   },
   {
     title: "Takibi açma",
@@ -65,7 +65,7 @@ const stages = [
   }
 ],
     risk: "Portalda talebin kaydedilmesi tebligatın gerçekleştiğini göstermez. Dosyadaki son işlem ile tebliğ sonucunu ayrı kontrol edin.",
-    refs: [["İİK m.58–61", iik], ["Avukat Portal", "https://avukat.uyap.gov.tr/"], ["Harçlar Kanunu ve (1) sayılı tarife", harc]]
+    refs: [["İİK m.58–61", iik], ["Avukat Portal", "https://avukat.uyap.gov.tr/"], ["Harçlar Kanunu ve (1) sayılı tarife", harc], ["İcra daireleri – Hesap ve vergi numaraları","https://iidb.adalet.gov.tr/Home/SSSorularDetay/18"]]
   },
   {
     title: "Tebligat, süre ve itiraz",
@@ -93,7 +93,7 @@ const stages = [
   }
 ],
     risk: "İade edilmiş tebligattan veya UETS gönderim tarihinden hareketle takibi kesinleşmiş kabul etmek erken haciz talebine yol açabilir.",
-    refs: [["İİK m.19, 62, 66–68, 168–170", iik], ["Tebligat Kanunu m.7/a, 21, 32", tk], ["PTT · elektronik tebligat", "https://www.ptt.gov.tr/e-tebligat-sss"]]
+    refs: [["İİK m.19, 62, 66–68, 168–170", iik], ["Tebligat Kanunu m.7/a, 21, 32", tk], ["PTT · elektronik tebligat", "https://www.ptt.gov.tr/e-tebligat-sss"], ["PTT – Tebligat ve gönderi durum sorgulama","https://www.ptt.gov.tr/"]]
   },
   {
     title: "Tahsil yöntemleri ve haciz",
@@ -135,7 +135,7 @@ const stages = [
   }
 ],
     risk: "Borçlunun yakını olması, ortak adres veya eski bir ihale ilanı tek başına üçüncü kişiye borç açıklamak ya da onun malını borçlunun malı saymak için yeterli dayanak sağlamaz.",
-    refs: [["İİK m.78–89, 96–99, 111, 355–356", iik], ["KVKK Kurulu · haciz ihbarnamesi ve borçlu yakını", "https://www.kvkk.gov.tr/Icerik/7262/2021-1069"]]
+    refs: [["İİK m.78–89, 96–99, 111, 355–356", iik], ["KVKK Kurulu · haciz ihbarnamesi ve borçlu yakını", "https://www.kvkk.gov.tr/Icerik/7262/2021-1069"], ["UHAP – TBB TAKPAS sorgulama (TAKBAS)","https://www.uhap.com.tr/#/kullanici/giris/"], ["DETSİS – Devlet Teşkilatı Merkezi Kayıt Sistemi","https://detsis.gov.tr/"], ["ETBİS – Kayıtlı site sorgulama","https://etbis.ticaret.gov.tr/tr/SiteSorgulama"]]
   },
   {
     title: "Satış ve paranın ödenmesi",
@@ -155,7 +155,7 @@ const stages = [
   }
 ],
     risk: "Haciz konulması tahsilat anlamına gelmez. Satış avansı ve süreler izlenmezse haciz düşebilir.",
-    refs: [["İİK m.106, 110, 111/b, 134, 138–142", iik], ["UYAP e-Satış", "https://esatis.uyap.gov.tr/"]]
+    refs: [["İİK m.106, 110, 111/b, 134, 138–142", iik], ["UYAP e-Satış", "https://esatis.uyap.gov.tr/"], ["ilan.gov.tr – Resmî ilan portalı","https://www.ilan.gov.tr/"], ["İcra daireleri – Hesap ve vergi numaraları","https://iidb.adalet.gov.tr/Home/SSSorularDetay/18"]]
   },
   {
     title: "Şikâyet riskleri ve mesleki sınırlar",
@@ -176,7 +176,7 @@ const stages = [
   }
 ],
     risk: "Şikâyet riskini azaltan pratik, her talep için yetkiyi, muhatabı, tutarı, dayanağı ve tarihi işlemden önce doğrulamaktır.",
-    refs: [["İİK m.16–22", iik], ["KVKK Kurulu · borcun üçüncü kişiye açıklanması", kvkk], ["Avukatlık Kanunu m.34, 36", "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.1136.pdf"]]
+    refs: [["İİK m.16–22", iik], ["KVKK Kurulu · borcun üçüncü kişiye açıklanması", kvkk], ["Avukatlık Kanunu m.34, 36", "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.1136.pdf"], ["Türkiye Noterler Birliği – e-Tespit","https://e-tespit.org.tr/etespit-frontend/"]]
   },
   {
     title: "Tahsil sonrası dosya kapanışı",
@@ -197,7 +197,7 @@ const stages = [
   }
 ],
     risk: "Tam ödemeden sonra haczin veya maaş kesintisinin sürmesi fazla tahsilat doğurabilir. Kapanışı dosya ekranı ve ilgili kurumun işlem sonucuyla teyit edin.",
-    refs: [["Harçlar Kanunu m.23 ve (1) sayılı tarife", harc], ["HMK m.74 · özel yetkiler", "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6100.pdf"], ["Avukatlık Kanunu", "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.1136.pdf"]]
+    refs: [["Harçlar Kanunu m.23 ve (1) sayılı tarife", harc], ["HMK m.74 · özel yetkiler", "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6100.pdf"], ["Avukatlık Kanunu", "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.1136.pdf"], ["İcra daireleri – Hesap ve vergi numaraları","https://iidb.adalet.gov.tr/Home/SSSorularDetay/18"]]
   }
 ];
 

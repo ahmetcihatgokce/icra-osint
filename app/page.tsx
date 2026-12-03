@@ -27,7 +27,7 @@ export default function Home() {
   const words = norm(q.trim()).split(/\s+/);
   const rows = catalog.filter(
     (r) =>
-      (who === "Tümü" || r.person === who) &&
+      (who === "Tümü" || r.person === who || (r.person === "Genel kaynaklar" && who !== "Genel kaynaklar")) &&
       (access === "Tüm erişimler" || r.access.includes(access)) &&
       words.every((w) =>
         norm(
@@ -110,7 +110,7 @@ export default function Home() {
             </select>
           </div>
           <div className="filters">
-            {["Tümü", "Tüzel kişi", "Gerçek kişi"].map((x) => (
+            {["Tümü", "Tüzel kişi", "Gerçek kişi", "Genel kaynaklar"].map((x) => (
               <button
                 key={x}
                 aria-pressed={who === x}
@@ -124,7 +124,7 @@ export default function Home() {
           <div className="columns">
             <section className="tree">
               <small>KAYNAK AĞACI</small>
-              {["Tüzel kişi", "Gerçek kişi"].map((person) => {
+              {["Tüzel kişi", "Gerçek kişi", "Genel kaynaklar"].map((person) => {
                 const list = rows.filter((r) => r.person === person);
                 return (
                   list.length > 0 && (

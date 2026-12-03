@@ -190,5 +190,90 @@
     "access": ["Ücretsiz"],
     "purpose": "Hukuka uygun edinilen e-Devlet belgesini düzenleyen hizmet üzerinden kontrol edin.",
     "limit": "Barkod ve istenen ek verileri yalnızca resmî doğrulama sayfasına girin."
+  },
+  {
+    "id": 20,
+    "person": "Genel kaynaklar",
+    "group": "Taşınmaz ve tapu",
+    "name": "UHAP – TBB TAKPAS sorgulama (TAKBAS)",
+    "url": "https://www.uhap.com.tr/#/kullanici/giris/",
+    "access": [
+      "Üyelik",
+      "Özel yetki"
+    ],
+    "purpose": "Avukatlar UHAP üzerinden, mesleki görevleriyle bağlantılı tapu ve kadastro bilgilerine yetkileri ölçüsünde ulaşabilir. İcra dosyasında hukuki ilgiyi belgeleyerek taşınmaz araştırmasına yönelik resmî kanalı kullanın.",
+    "limit": "Herkese açık bir malvarlığı sorgusu değildir. Mesleki kimlik, hukuki ilgi, gerekli belge veya vekâletname, elektronik onay ve sistemin güncel koşulları aranır. Sorgu kapsamı yetkiye göre değişir; ücret varsa işlem ekranından kontrol edin. Verileri amaç dışında kullanmayın veya paylaşmayın."
+  },
+  {
+    "id": 21,
+    "person": "Genel kaynaklar",
+    "group": "Tebligat ve süreler",
+    "name": "PTT – Tebligat ve gönderi durum sorgulama",
+    "url": "https://www.ptt.gov.tr/",
+    "access": [
+      "Ücretsiz"
+    ],
+    "purpose": "Gönderi Takibi bölümünde 13 haneli barkodla fiziki tebligatın dağıtım, teslim, iade ve mazbatanın mercie dönüş durumunu kontrol edin. Dosyadaki barkodla eşleştirin.",
+    "limit": "Takip ekranı tek başına usulüne uygun tebliği veya kesin süre başlangıcını kanıtlamaz. Tebliğ mazbatasını ve UYAP dosyasını inceleyin. Elektronik tebligat için UETS delil kayıtları ayrı değerlendirilir."
+  },
+  {
+    "id": 22,
+    "person": "Genel kaynaklar",
+    "group": "İcra daireleri ve ödeme",
+    "name": "İcra daireleri – Hesap ve vergi numaraları",
+    "url": "https://iidb.adalet.gov.tr/Home/SSSorularDetay/18",
+    "access": [
+      "Ücretsiz"
+    ],
+    "purpose": "Adalet Bakanlığı İcra İşleri Dairesi Başkanlığının il ve daire bazlı listesinde banka, IBAN, vergi numarası, vergi dairesi ve hesap türü bilgilerini kontrol edin.",
+    "limit": "Ödeme öncesinde dairenin güncel hesabını ve emanet, harç veya cezaevi hesabı ayrımını UYAP ya da ilgili daire ile teyit edin. Dosya numarasını ve ödeme açıklamasını doğru girin. Bu rehber ödeme almaz veya IBAN kopyalamaz."
+  },
+  {
+    "id": 23,
+    "person": "Genel kaynaklar",
+    "group": "Delil ve belge",
+    "name": "Türkiye Noterler Birliği – e-Tespit",
+    "url": "https://e-tespit.org.tr/etespit-frontend/",
+    "access": [
+      "Ücretli"
+    ],
+    "purpose": "İnternet ortamındaki ilan, sayfa, paylaşım veya diğer erişilebilir dijital içeriklerin noterlik aracılığıyla tespit edilmesi için elektronik tespit sürecini başlatın. Değişebilecek içeriklerin delil olarak korunmasına yardımcı olabilir.",
+    "limit": "Başvuru ve noterlik işlemi ayrı aşamalardır; güncel noterlik tarifesi ve işlem koşulları geçerlidir. Tespit içeriğin doğruluğunu veya hukuka uygunluğunu kendiliğinden ispatlamaz. Yetkisiz içerik erişimi ve kişisel veri ihlalinden kaçının."
+  },
+  {
+    "id": 24,
+    "person": "Genel kaynaklar",
+    "group": "Adli ilanlar",
+    "name": "ilan.gov.tr – Resmî ilan portalı",
+    "url": "https://www.ilan.gov.tr/",
+    "access": [
+      "Ücretsiz"
+    ],
+    "purpose": "Basın İlan Kurumunun portalında icra, ihale, tebligat, konkordato, iflas ve diğer resmî ilanları kelime, ilan numarası, tarih veya kurum filtreleriyle araştırın.",
+    "limit": "İlanın tarihi, dosya numarası, merci ve sonraki düzeltmeleri kontrol edin. Satışa katılmak için ilgili UYAP e-Satış kaydını inceleyin; ilan tek başına güncel dosya durumunu göstermez."
+  },
+  {
+    "id": 25,
+    "person": "Genel kaynaklar",
+    "group": "Mevzuat",
+    "name": "2004 sayılı İcra ve İflas Kanunu (İİK)",
+    "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3",
+    "access": [
+      "Ücretsiz"
+    ],
+    "purpose": "Takip yolları, süreler, itiraz, haciz, üçüncü kişilere ihbarname, satış ve dosya kapanışı işlemlerinin kanuni dayanaklarını resmî Mevzuat Bilgi Sistemi üzerinden inceleyin.",
+    "limit": "İşlem tarihindeki yürürlük durumunu, değişiklikleri, geçici maddeleri ve ilgili yargı kararlarını ayrıca değerlendirin. Tek başına genel kanun metni somut dosya için hukuki görüş yerine geçmez."
+  },
+  {
+    "id": 26,
+    "person": "Tüzel kişi",
+    "group": "E-ticaret ve işletme kayıtları",
+    "name": "ETBİS – Kayıtlı site sorgulama",
+    "url": "https://etbis.ticaret.gov.tr/tr/SiteSorgulama",
+    "access": [
+      "Ücretsiz"
+    ],
+    "purpose": "Ticaret Bakanlığının Elektronik Ticaret Bilgi Sisteminde e-ticaret sitesi, mobil uygulama ve kayıtlı işletme unvanını araştırın. Ticari muhatap tespitinde sicil ve diğer resmî kayıtlarla karşılaştırın.",
+    "limit": "ETBİS kaydı sitenin güvenilirliğini, hukuka uygunluğunu, güncel borç durumunu veya malvarlığını garanti etmez. Kayıt bulunmaması tek başına hukuka aykırılık kanıtı değildir."
   }
 ]
