@@ -45,7 +45,7 @@ export default function Home() {
           <b>İ</b> İcra<span>OSINT</span>
         </div>
         <nav>
-          {["Takip rehberi", "Kaynak atlası"].map((x) => (
+          {["Takip rehberi", "Kaynak atlası", "Araştırma araçları"].map((x) => (
             <button
               aria-current={tab === x ? "page" : undefined}
               key={x}
@@ -204,6 +204,7 @@ export default function Home() {
         <div hidden={tab !== "Takip rehberi"}>
           <Guide />
         </div>
+        <div hidden={tab !== "Araştırma araçları"}><ResearchLab /></div>
       </div>
       <aside>
         {process.env.NEXT_PUBLIC_PORTABLE !== "1" && (
@@ -216,4 +217,67 @@ export default function Home() {
       </aside>
     </main>
   );
+}
+
+const researchQueries = [
+  ["Müşteri ve referanslar", '("referanslarımız" OR "müşterilerimiz" OR "case study")', "İlişkinin tarihini ve karşı tarafın duyurusunu kontrol edin."],
+  ["Proje ve sözleşmeler", '("sözleşme" OR "sipariş" OR "proje")', "Tarafları, proje dönemini ve açıklamanın aslını doğrulayın."],
+  ["Kamu ihaleleri", 'site:gov.tr filetype:pdf ("ihale" OR "yüklenici")', "İhale numarasını mevcut Kaynak atlasındaki EKAP ile eşleştirin."],
+  ["KAP iş ilişkileri", 'site:kap.org.tr ("iş ilişkisi" OR "sözleşme")', "Sonraki bildirimleri ve iptal/değişiklikleri de inceleyin."],
+  ["Bayi ve distribütörler", '("bayi" OR "distribütör" OR "yetkili servis")', "Marka sahibinin güncel kurumsal listesiyle karşılaştırın."],
+  ["Fuar ve etkinlik", '("fuar" OR "katılımcı" OR "sponsor")', "Katılım listesi yalnızca etkinlik ilişkisini gösterir."],
+  ["Faaliyet raporları", 'filetype:pdf ("faaliyet raporu" OR "annual report")', "Rapor dönemini ve ilgili dipnotları okuyun."],
+  ["Uluslararası ticari duyurular", '("supplier" OR "distributor" OR "contract award")', "Ülke, resmi unvan ve kayıt numarasını doğrulayın."],
+  ["İştirak ve değişiklikler", '("unvan değişikliği" OR "birleşme" OR "iştirak")', "Ticaret sicili ilanlarıyla tarih ve kimlik eşleştirmesi yapın."],
+  ["Kurumsal e-ticaret", '("mağaza" OR "satıcı" OR "e-ticaret")', "Kurumsal satıcı kaydını ETBİS ile karşılaştırın; ödeme alacağı varsaymayın."]
+] as const;
+
+const researchPrompts = [
+  ["Kurumsal araştırma", "Kamuya açık ve hukuka uygun kurumsal kaynaklardan [TÜZEL KİŞİ UNVANI] şirketini araştır. Resmi sicil kimliği, eski unvanları, iştirakleri, projeleri ve ticari duyuruları incele. Her bulgu için tam URL, yayın tarihi, belge adı, kısa dayanak ve güncellik durumu ver. Aynı adlı şirketleri ayır; erişemediğin kaynakları belirt."],
+  ["Ticari ilişki analizi", "[TÜZEL KİŞİ UNVANI] hakkında kamuya yayımlanmış müşteri, tedarikçi, bayi, distribütör ve proje ilişkilerini incele. Her satırda iki tüzel kişinin unvanı, ilişkinin türü, tarih, kaynak URL ve doğrulama durumu olsun. İlişki ile mevcut ödeme yükümlülüğünü ayır; ödeme yönünü ancak belgede açıkça belirtilmişse yaz."],
+  ["İİK 89/1 ön değerlendirme", "[TÜZEL KİŞİ UNVANI] hakkındaki kamuya açık kurumsal belgeleri incele. Açıklanan sözleşme, proje veya ihale ilişkilerinin hangi bilgilerinin doğrulandığını ve hangi bilgilerin eksik olduğunu tabloya yaz. Sözleşmenin sürmesi, ödeme yönü, mevcut alacak ve muacceliyet konusunda varsayım yapma. Hangi hususların dosyayı inceleyen hukukçu tarafından resmi yollarla teyit edilmesi gerektiğini belirt. İhbarname gönderilecek kişi listesi veya otomatik işlem kararı üretme."],
+  ["Yabancı şirket sicili", "[TÜZEL KİŞİ UNVANI] ve [ÜLKE] için resmi şirket sicilini, kayıt numarasını, statüyü ve varsa GLEIF LEI kaydını karşılaştır. Resmi sicil ile ticari veri derleyicisini ayrı göster. Tescil edilmiş iştirak ve ana şirket bağlantılarını tarihleriyle yaz; kayıt yoksa bunu yokluk kanıtı sayma."],
+  ["Belge doğrulama", "Yalnızca kamuya açık kurumsal belge bağlantılarını incele. Her belge için yayınlayan kurum, başlık, tarih, sayfa numarası, URL, çelişen bilgi ve doğrulama düzeyi belirt. Belge ile yorum arasındaki farkı açıkça göster. Erişemediğin belgeleri okumuş gibi davranma."],
+  ["Kurumsal kimlik eşleştirme", "[A ŞİRKETİ] ve [B ŞİRKETİ] için resmi sicil, kurumsal duyuru ve faaliyet raporlarındaki tüzel kişi bağlantılarını karşılaştır. Birleşme, iştirak, unvan ve marka değişikliklerini tarih sırasına koy. Benzer unvan veya marka tek başına aynı tüzel kişilik ya da borç sorumluluğu kanıtı değildir."]
+] as const;
+
+const researchTools = [
+  {name:"ripgrep",url:"https://github.com/BurntSushi/ripgrep",install:"winget install BurntSushi.ripgrep.MSVC",run:'rg -i -n -F "ÖRNEK A.Ş." -g "*.txt" -g "*.csv" .',desc:"Yerel metin ve CSV dosyalarında sabit ifade arar. PDF için önce metne dönüştürme gerekir."},
+  {name:"OpenRefine",url:"https://github.com/OpenRefine/OpenRefine",install:"https://openrefine.org/download",run:"Create Project → dosyayı seç → Text facet / Cluster",desc:"Kurumsal unvan listelerini yerelde temizler. Benzerlik önerilerini elle doğrulayın; harici uzlaştırma servislerine dosya göndermeyin."},
+  {name:"Gephi",url:"https://github.com/gephi/gephi",install:"https://gephi.org/",run:"File → Import Spreadsheet → Nodes / Edges",desc:"Doğrulanmış kurumsal ilişkilerin yerel grafiğini oluşturur; çizgi, borç veya hukuki sorumluluk ispatı değildir."},
+  {name:"PowerShell (Windows yerleşik)",url:"https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash",install:"Windows PowerShell'i ilgili yerel klasörde açın.",run:'Get-FileHash -LiteralPath ".\\belge.pdf" -Algorithm SHA256',desc:"Dosya bütünlüğü için özet üretir. Özet, içeriğin doğruluğunu veya yayın zamanını tek başına ispatlamaz."},
+  {name:"PowerShell metin araması",url:"https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/select-string",install:"Ek kurulum gerekmez.",run:'Get-ChildItem -Recurse -File -Include *.txt,*.csv | Select-String -SimpleMatch "ÖRNEK A.Ş."',desc:"Hukuka uygun elde edilmiş yerel metinleri arar."}
+] as const;
+
+function ResearchLab() {
+  const [company,setCompany] = useState("");
+  const [engine,setEngine] = useState("Google");
+  const [status,setStatus] = useState("");
+  const term = company.replace(/["\r\n]/g," ").trim();
+  const queryFor = (suffix:string) => '"' + (term || "ÖRNEK A.Ş.") + '" ' + suffix;
+  async function copy(value:string) {
+    try { await navigator.clipboard.writeText(value); setStatus("Panoya kopyalandı."); }
+    catch { setStatus("Pano erişimi yok; metni seçerek elle kopyalayabilirsiniz."); }
+  }
+  const link = (name:string,url:string) => <a href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>;
+  const common = " Sadece kamuya açık kurumsal kayıtları kullan. Özel kişisel veri, dosya numarası, erişim bilgisi veya meslek sırrı isteme; kaynak uydurma. Bulguları araştırma ipucu olarak değerlendir.";
+  return <article className="journey guide">
+    <div className="hero"><div><small>UYGULAMALI OSINT / TÜZEL KİŞİLER</small><h1>Araştırma araçları<span>.</span></h1><p>Mevcut kaynak atlasını nasıl kullanacağınızı gösteren yöntemler, hazır komutlar ve promptlar.</p></div></div>
+    <p role="status" aria-live="polite">{status}</p>
+    <section><h2>Google Dork üreticisi</h2><p>Şirketin kamuya açık ticari unvanını girin. Gerçek kişi adı, kimlik numarası, dosya bilgisi veya sır içeren veri girmeyin. Bu araç yalnızca tarayıcı belleğinde çalışır; arama bağlantısına tıklarsanız sorgu seçtiğiniz arama motoruna iletilir.</p>
+      <div className="bar"><label className="search">⌕ <input aria-label="Tüzel kişi unvanı" placeholder="Örnek: ÖRNEK A.Ş." maxLength={160} value={company} onChange={e=>setCompany(e.target.value)}/></label><select aria-label="Arama motoru" value={engine} onChange={e=>setEngine(e.target.value)}><option>Google</option><option>Bing</option></select></div>
+      <p><code>"ifade"</code> tam ifade, <code>site:</code> site sınırı, <code>filetype:</code> dosya türü, <code>-kelime</code> dışlama; Google'da <code>after:</code> ve <code>before:</code> tarih filtresi için kullanılır. Operatör desteği değişebilir. {link("Google arama yardımı","https://support.google.com/websearch/answer/2466433")}</p>
+      {researchQueries.map(([title,suffix,note])=>{const query=queryFor(suffix);return <details key={title}><summary><strong>{title}</strong></summary><p>{note}</p><p><code style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{query}</code></p><div className="bar" style={{flexWrap:"wrap"}}><button onClick={()=>copy(query)}>Komutu kopyala</button><a className="primary" href={(engine==="Google"?"https://www.google.com/search?q=":"https://www.bing.com/search?q=")+encodeURIComponent(query)} target="_blank" rel="noopener noreferrer">{engine} ile ara ↗</a></div></details>})}
+    </section>
+    <section><h2>OSINT prompt kütüphanesi</h2><p>Web erişimli ChatGPT, Gemini ve Claude gibi araçlara kopyalanabilen örnekler. Gerçek dosya belgelerini veya mesleki sırları üçüncü taraf yapay zekâya yüklemeyin; yalnızca açık kurumsal kaynaklarla çalışın.</p>
+      {researchPrompts.map(([title,prompt])=><details key={title}><summary><strong>{title}</strong></summary><p style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{prompt+common}</p><button onClick={()=>copy(prompt+common)}>Promptu kopyala</button></details>)}
+    </section>
+    <section><h2>Ticari ilişki araştırması</h2><ol><li>Şirketin resmi sicil kimliğini, ülkesini ve unvanını doğrulayın.</li><li>Mevcut Kaynak atlasındaki KAP, EKAP, TTSG ve ETBİS kayıtlarını kurumsal referans, fuar, bayi, faaliyet raporu ve proje duyurularıyla karşılaştırın.</li><li>Her bulgu için taraflar, ilişki türü, yayın tarihi, URL, belge sayfası ve bağımsız doğrulama bilgisi kaydedin.</li><li>İlişkinin devam ettiğini, ödeme yönünü veya bakiye bulunduğunu belgesiz kabul etmeyin. Eski ilişki ve aynı sektör kanıt değildir.</li></ol>
+      <h3>İİK 89/1 araştırma kontrolü</h3><p>Takibin haciz şartları, doğru muhatap ve hukuki dayanak dosyada yetkili hukukçu tarafından değerlendirilir. Açık kaynak sözleşme veya ihale ilanı, üçüncü kişide mevcut bir alacağın varlığını kendiliğinden ispatlamaz. Kişisel veriler için amaçla sınırlılık, gereklilik ve meslek sırrı gözetilir. Gerçek kişi, maaş, SGK, banka, araç ve tapu araştırmaları yalnızca yetkili resmi kanallardan yapılmalıdır. Bu bölüm otomatik ihbarname göndermez.</p><p>{link("KVKK 2021/909","https://www.kvkk.gov.tr/Icerik/7141/2021-909")} · {link("KVKK 2021/511-512-513","https://www.kvkk.gov.tr/Icerik/7022/2021-511-512-513")} · İİK m.78 ve 89 için mevcut Takip rehberine bakın.</p>
+    </section>
+    <section><h2>Uluslararası şirket araştırması</h2><p>Yabancı şirketi ticari marka değil resmi unvan, ülke ve sicil numarası üzerinden doğrulayın. Bir ülkenin kayıt kapsamı diğerinden farklıdır.</p><ul><li>{link("GLEIF LEI Search","https://www.gleif.org/en/lei-data/lei-search")} — ücretsiz, üyelik gerektirmez; LEI kayıtları ve bildirilmiş ana şirket ilişkileri, tüm şirketleri kapsamaz.</li><li>{link("Companies House (Birleşik Krallık)","https://find-and-update.company-information.service.gov.uk/")} — temel kamuya açık şirket kayıtları; özel hizmetler farklı koşullara tabi olabilir.</li><li>{link("EU e-Justice / BRIS","https://e-justice.europa.eu/")} — AB şirket sicilleri araması; portalda Business registers bölümünü seçin, belge erişimi ülkeye göre değişir.</li><li>{link("OpenCorporates","https://opencorporates.com/")} — sicil verisi derleyicisi; erişim ve API koşulları değişebilir, bulguyu asıl sicille karşılaştırın.</li></ul>
+    </section>
+    <section><h2>Açık kaynak OSINT araçları ve yerel komutlar</h2><p>Ücretsiz açık kaynak araçları ve Windows'un yerleşik komutları; yalnızca hukuka uygun edinilen kurumsal belgelerle yerelde çalışın. Kurulumları resmi proje sayfalarından kontrol edin.</p>{researchTools.map(t=><details key={t.name}><summary><strong>{t.name}</strong></summary><p>{t.desc}</p><p>{link("Proje / resmi dokümantasyon",t.url)}</p><h3>Kurulum / açılış</h3><p><code style={{overflowWrap:"anywhere"}}>{t.install}</code></p><h3>Kullanım</h3><p><code style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{t.run}</code></p><button onClick={()=>copy(t.run)}>Kullanımı kopyala</button></details>)}
+    <h3>Belge doğrulama</h3><p>{link("Wayback Machine","https://web.archive.org/")} ile kamuya açık kurumsal sayfanın geçmişini karşılaştırın. Arşiv tarihi, içeriğin güncel veya doğru olduğunu garanti etmez. Resmi tespit için mevcut Kaynak atlasındaki e-Tespit bağlantısını kullanın. URL, erişim tarihi, belge adı, sayfa ve SHA-256 kaydı tutun.</p></section>
+  </article>;
 }
