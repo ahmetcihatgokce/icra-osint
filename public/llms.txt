@@ -4,3 +4,6 @@ Türkiye’de yeni avukatlar için icra takibi, tahsil ve kapanış rehberi.
 - Mevzuat ve resmî kaynaklar: https://github.com/ahmetcihatgokce/icra-osint/blob/main/app/guide.tsx
 - Takip açılışı, uygulamalı UYAP örneği ve belgeler: https://acgokce.vercel.app/icra-osint/takip-acilisi
 - Süre ve başvuru mercii: https://acgokce.vercel.app/icra-osint/sure-ve-merci
+- Aranabilir atlas: https://acgokce.vercel.app/icra-osint#kaynak-atlasi
+- Araştırma araçları: https://acgokce.vercel.app/icra-osint#arastirma-araclari
+- Kaynak listesi: https://acgokce.vercel.app/icra-osint/kaynaklar

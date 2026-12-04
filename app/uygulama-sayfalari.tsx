@@ -1,6 +1,5 @@
-import type { ReactNode } from "react";
 import { opening, timing } from "./rehber-adresleri";
-import ReaderTheme from "./okuma-temasi";
+import { GuideLayout, PageIntro } from "./rehber-yerlesimi";
 import { deadlines } from "./sureler";
 
 const iik = "https://mevzuat.adalet.gov.tr/mevzuat/102993";
@@ -12,28 +11,9 @@ const portalHelp = "https://kurum.uyap.gov.tr/main/avukat/sss.jsp";
 const training = "https://edb.adalet.gov.tr/Resimler/SayfaDokuman/832021114600uyap_bilisim_sistemi_kitabi.pdf#page=104";
 const forms = "https://aksaray.adalet.gov.tr/icra-mudurlugu-ornek-form-ve-dilekceler";
 const formDoc = "https://rayp.adalet.gov.tr/resimler/11/dosya/ornek118-07-202011-18-am.doc";
-const imer = "https://imer.av.tr/icra-hukuku/icra-takibi-nasil-acilir#hizli-rehber";
-const yol = "https://www.yolhukukburosu.com/post/uyap-%C3%BCzerinden-ilaml%C4%B1-icra-takibi";
 
 function ref(label: string, url: string) {
   return <a href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>;
-}
-
-function Reader({ base, page, children }: { base: string; page: string; children: ReactNode }) {
-  return <main className="field-guide">
-    <a className="skip" href="#icerik">İçeriğe geç</a>
-    <header>
-      <a className="brand" href={base || "/"} aria-label="İcraOSINT ana sayfası"><b aria-hidden="true">İ</b> İcra<span>OSINT</span></a>
-      <nav aria-label="Rehber sayfaları">
-        <a href={base || "/"}>Takip rehberi</a>
-        <a href={base + "/" + opening} aria-current={page === opening ? "page" : undefined}>Takip açılışı</a>
-        <a href={base + "/" + timing} aria-current={page === timing ? "page" : undefined}>Süre ve merci</a>
-      </nav>
-      <ReaderTheme />
-    </header>
-    <div className="reading-wrap" id="icerik">{children}</div>
-    <footer className="reader-footer"><a href={base || "/"}>← İcraOSINT ana rehberi</a><span>acgokce</span></footer>
-  </main>;
 }
 
 const routes = [
@@ -45,25 +25,56 @@ const routes = [
 ];
 
 const steps = [
-  ["Takip türünü ve birimi seçin", "Yetkili hesabınızla UYAP Avukat Portal’a girin. İcra takip açılışında ilamlı takip ve hükmedilen edime uygun yolu seçin. Para ödenmesine ilişkin hükümle taşınmaz teslimine ilişkin hükmün gerektirdiği icra emirleri farklıdır."],
-  ["Tarafları ve temsil sıfatını eşleştirin", "Hükümdeki alacaklı ve borçluyu temsil ve vekâlet belgeleriyle karşılaştırın. Aynı unvanlı şirketleri, birden çok borçlunun sorumlu olduğu tutarları ve her bir muhatabın adresini kontrol edin."],
-  ["İlamı dosyayla eşleştirin", "Mahkemeyi, esas ve karar numaralarını, karar tarihini ve hükmün ilgili bendini karşılaştırın. Portalın getirdiği evrakı açıp kontrol edin. Gerekli hâllerde kesinleşme şerhini ve kapsamını da inceleyin."],
-  ["Tutarları ve faizi ayrı girin", "Asıl alacağı, hükmedilen yargılama giderini ve vekâlet ücretini ayrı satırlara alın. İşlemiş faizin hangi anapara ve dönem üzerinden hesaplandığını, işleyecek faizin başlangıcını ve önceki tahsilatın mahsubunu kontrol edin."],
-  ["Harç ve giderleri karşılaştırın", "Başvurma harcı, varsa muafiyet, vekâlet işlemi ve her muhatabın tebligat giderini ayrı inceleyin. Takip türüne göre doğan kalemi seçin. Ön izleme tutarı ile işlem tarihindeki tarife ve ödeme dökümünü karşılaştırın."],
-  ["Tevzi referansını kaydedin", "Özette takip türünü, tarafları, talep sonucunu, faiz ve ekleri son kez okuyun. Tevzi numarasıyla kaydın hangi başvuruya ait olduğunu izleyin. Dosyanın hangi müdürlüğe ve esasa kaydolduğunu açılış sonucundan doğrulayın."],
-  ["Evrakı imzalayın ve gönderimi doğrulayın", "Takip talebinin son sürümünü, ilamı ve gerekiyorsa temsil belgesini doğru evrak türüyle eşleştirin. İmza gereken evrakı yetkili imzayla tamamlayın. Gönderimden sonra dosyadaki nüshanın açıldığını kontrol edin."],
-  ["Ödemeyi ve dosyanın açıldığını kontrol edin", "Portalın gösterdiği ödeme adımını tamamlayın. Makbuzu, müdürlük adını ve esas numarasını eşleştirin. Ödeme kesilir veya ekran kapanırsa yeniden talep göndermeden önce ödeme hareketini ve mevcut başvurunun sonucunu kontrol edin."],
+  {
+    title: "Takip türünü ve birimi seçin",
+    body: "Yetkili hesabınızla UYAP Avukat Portal’a girin. İcra takip açılışında ilamlı takip ve hükmedilen edime uygun yolu seçin. Para ödenmesine ilişkin hükümle taşınmaz teslimine ilişkin hükmün gerektirdiği icra emirleri farklıdır.",
+    example: [["Takip türü", "İlamlı takip"], ["Hükümdeki edim", "Para ödenmesi"]],
+  },
+  {
+    title: "Tarafları ve temsil sıfatını eşleştirin",
+    body: "Hükümdeki alacaklı ve borçluyu temsil ve vekâlet belgeleriyle karşılaştırın. Aynı unvanlı şirketleri, birden çok borçlunun sorumlu olduğu tutarları ve her bir muhatabın adresini kontrol edin.",
+    example: [["Alacaklı", "Hükümde lehine ödeme kararı verilen A"], ["Borçlu", "Ödemeyle yükümlü tutulan B"]],
+  },
+  {
+    title: "İlamı dosyayla eşleştirin",
+    body: "Mahkemeyi, esas ve karar numaralarını, karar tarihini ve hükmün ilgili bendini karşılaştırın. Portalın getirdiği evrakı açıp kontrol edin. Gerekli hâllerde kesinleşme şerhini ve kapsamını da inceleyin.",
+    example: [["Dayanak", "Para ödenmesine ilişkin ilam"], ["Karşılaştırılacak alanlar", "Mahkeme, esas ve karar numarası, karar tarihi ve hüküm fıkrası"]],
+  },
+  {
+    title: "Tutarları ve faizi ayrı girin",
+    body: "Asıl alacağı, hükmedilen yargılama giderini ve vekâlet ücretini ayrı satırlara alın. İşlemiş faizin hangi anapara ve dönem üzerinden hesaplandığını, işleyecek faizin başlangıcını ve önceki tahsilatın mahsubunu kontrol edin.",
+    example: [["Hükmedilen asıl alacak", "24.000 TL"], ["Asıl alacağa mahsup edilen ödeme", "6.000 TL"], ["Talepteki asıl alacak", "18.000 TL"]],
+  },
+  {
+    title: "Harç ve giderleri karşılaştırın",
+    body: "Başvurma harcı, varsa muafiyet, vekâlet işlemi ve her muhatabın tebligat giderini ayrı inceleyin. Takip türüne göre doğan kalemi seçin. Ön izleme tutarı ile işlem tarihindeki tarife ve ödeme dökümünü karşılaştırın.",
+    example: [["Tutarın kaynağı", "İşlem günündeki tarife ve portal dökümü"], ["Ayrı izlenecek kalemler", "Başvurma harcı ve tebligat gideri"]],
+  },
+  {
+    title: "Tevzi referansını kaydedin",
+    body: "Özette takip türünü, tarafları, talep sonucunu, faiz ve ekleri son kez okuyun. Tevzi numarasıyla kaydın hangi başvuruya ait olduğunu izleyin. Dosyanın hangi müdürlüğe ve esasa kaydolduğunu açılış sonucundan doğrulayın.",
+    example: [["Kaydedilecek bilgi", "Tevzi başvuru referansı"], ["Sonraki doğrulama", "İşlem sonucundaki icra dairesi ve esas numarası"]],
+  },
+  {
+    title: "Evrakı imzalayın ve gönderimi doğrulayın",
+    body: "Takip talebinin son sürümünü, ilamı ve gerekiyorsa temsil belgesini doğru evrak türüyle eşleştirin. İmza gereken evrakı yetkili imzayla tamamlayın. Gönderimden sonra dosyadaki nüshanın açıldığını kontrol edin.",
+    example: [["Gönderimden önce", "İmzalanan son talepte 18.000 TL asıl alacak"], ["Gönderimden sonra", "Dosyadaki evrak kaydı ve okunabilen ilam eki"]],
+  },
+  {
+    title: "Ödemeyi ve dosyanın açıldığını kontrol edin",
+    body: "Portalın gösterdiği ödeme adımını tamamlayın. Makbuzu, müdürlük adını ve esas numarasını eşleştirin. Ödeme kesilir veya ekran kapanırsa yeniden talep göndermeden önce ödeme hareketini ve mevcut başvurunun sonucunu kontrol edin.",
+    example: [["Ödeme için", "Makbuz ve işlem tutarı"], ["Dosya için", "İcra dairesi ve esas numarası"], ["Tebliğ için", "İcra emri ve ayrıca tebliğ belgesi"]],
+  },
 ];
 
 export function OpeningGuide({ base = "" }: { base?: string }) {
-  return <Reader base={base} page={opening}>
-    <div className="reader-intro"><p className="eyebrow">Yeni avukatlar için uygulama rehberi</p>
-      <h1>İcra takibi nasıl açılır?</h1>
-      <p>Önce takip yolunu belirleyin. Ardından bir para ilamının hüküm fıkrasından takip talebine, UYAP kaydından ilk tebligata nasıl taşındığını örnek dosya üzerinden izleyin.</p>
-      <a className="primary" href="#uyap">UYAP adımlarına git ↓</a> <a className="text-action" href={base + "/rehber/takip-acilisi-kontrol-foyu.pdf"} download>Kontrol föyünü indir (PDF)</a>
-    </div>
+  return <GuideLayout base={base} page={opening}>
+    <PageIntro section="Yeni avukatlar için uygulama rehberi" title="İcra takibi nasıl açılır?"
+      actions={<><a href="#uyap">UYAP adımlarına git ↓</a><a href={base + "/rehber/takip-acilisi-kontrol-foyu.pdf"} download>Kontrol föyünü indir (PDF)</a></>}>
+      Önce takip yolunu belirleyin. Ardından bir para ilamının hüküm fıkrasından takip talebine, UYAP kaydından ilk tebligata nasıl taşındığını örnek dosya üzerinden izleyin.
+    </PageIntro>
     <nav className="section-links" aria-label="Takip açılışı içindekiler">
-      <a href="#yollar">Takip yolları</a><a href="#ornek">Örnek dosya</a><a href="#uyap">UYAP adımları</a><a href="#sonra">Açılış sonrası</a><a href="#belgeler">Belgeler ve kaynaklar</a>
+      <a href="#yollar">Takip yolları</a><a href="#ornek">Örnek dosya</a><a href="#uyap">UYAP adımları</a><a href="#sonra">Açılış sonrası</a><a href="#belgeler">Formlar ve resmî kaynaklar</a>
     </nav>
     <section className="reader-section" id="yollar"><h2>Başvuru hazırlığı ve takip yolu</h2>
       <p>Önce müvekkilin yetkisini, alacağın kime karşı doğduğunu, vadesini, ödemeleri ve aynı alacak için açılmış dosyaları kontrol edin. İlamlı takipte İİK m.34’ü, ilamsız takipte m.50 ile ilgili genel ve özel yetki kurallarını inceleyin.</p>
@@ -80,8 +91,14 @@ export function OpeningGuide({ base = "" }: { base?: string }) {
       <div className="reader-note"><strong>Kesinleşme kontrolü</strong><p>Para alacağına ilişkin bir hükümde kanun yoluna başvurulması kural olarak icrayı kendiliğinden durdurmaz. Hükmün niteliğini, kesinleşme gerektiren hükümleri, özel kanunları ve varsa icranın geri bırakılması kararının kapsamını inceleyin.</p><p>{ref("HMK m.350 ve 367", hmk)} · {ref("İİK m.36", iik)}</p></div>
     </section>
     <section className="reader-section" id="uyap"><h2>UYAP’ta ilamlı para takibinin açılışı</h2>
-      <p>Avukat Portal’daki menü adları ve alanların sırası sürüme göre değişebilir. Aşağıdaki adımlar, her işlemin sonunda hangi bilgiyi dosyanızdan doğrulayacağınızı gösterir.</p>
-      <ol className="filing-steps">{steps.map(([title, body]) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ol>
+      <p>Avukat Portal’daki menü adları ve alanların sırası sürüme göre değişebilir. Adımları açarak kurgusal dosyada hangi alanları karşılaştıracağınızı inceleyin.</p>
+      <ol className="filing-steps">{steps.map((step, i) => <li key={step.title}>
+        <details open={i === 0}><summary>{step.title}</summary><p>{step.body}</p>
+          <dl className="filing-example" aria-label="Kurgusal dosyadaki örnek alanlar">
+            {step.example.map(([field, value]) => <div key={field}><dt>{field}</dt><dd>{value}</dd></div>)}
+          </dl>
+        </details>
+      </li>)}</ol>
       <p>{ref("UYAP Avukat Portal", portal)} · {ref("UYAP’ın takip açılışı açıklaması", portalHelp)} · {ref("Harçlar Kanunu ve (1) sayılı tarife", fees)} · {ref("2026 harç tarifesi", "https://mevzuat.adalet.gov.tr/mevzuat/350591")}</p>
     </section>
     <section className="reader-section" id="sonra"><h2>Dosya açıldıktan sonra</h2>
@@ -93,25 +110,23 @@ export function OpeningGuide({ base = "" }: { base?: string }) {
         <a className="text-action" href={base + "/" + timing}>Süre ve başvuru mercii tablosu →</a></div>
       </div>
     </section>
-    <section className="reader-section" id="belgeler"><h2>Belgeler ve kaynaklar</h2>
+    <section className="reader-section" id="belgeler"><h2>Formlar ve resmî kaynaklar</h2>
       <ul className="document-links">
         <li><a href={base + "/rehber/takip-acilisi-kontrol-foyu.pdf"} download>Takip açılışı kontrol föyü (PDF)</a><span>İcraOSINT’in iki sayfalık örneği ve yazdırılabilir kontrol listesi.</span></li>
         <li>{ref("Örnek 1 takip talebi (Word)", formDoc)}<span>Aksaray Adliyesinin yayımladığı boş form. Kullanacağınız güncel alanları ve takibe özgü ekleri resmî sistemden kontrol edin. {ref("Adliyenin form dizini", forms)}</span></li>
         <li>{ref("UYAP Bilişim Sistemi eğitim kitabı (PDF, s. 104)", training)}<span>Adalet Bakanlığı Eğitim Dairesinin önceki sürüme ait şekilli takip açılışı anlatımı.</span></li>
-        <li>{ref("İmer Hukuk · İcra takibi nasıl açılır?", imer)}<span>Takip yolları ve başvuru hazırlığı hakkında ek okuma.</span></li>
-        <li>{ref("Av. Ebrar Akkuş · UYAP üzerinden ilamlı icra takibi", yol)}<span>Yol Hukuk Bürosunun 2025 tarihli yazısında yayımlanan özgün portal ekranlarını adım adım inceleyebilirsiniz.</span></li>
       </ul>
     </section>
-  </Reader>;
+  </GuideLayout>;
 }
 
 export function DeadlinesGuide({ base = "" }: { base?: string }) {
   const groups = Array.from(new Set(deadlines.map(row => row.group)));
-  return <Reader base={base} page={timing}>
-    <div className="reader-intro"><p className="eyebrow">İcra takibinde başvuru yolları</p>
-      <h1>Süre ve başvuru mercii</h1><p>Önce takip yolunu, ardından işlem ve muhatabı belirleyin. Aşağıdaki her satırda süreyi başlatan olay, başvurunun yapılacağı yer ve kanuni dayanak birlikte gösterilir.</p>
-      <a className="text-action" href={base + "/" + opening}>Örnek takip açılışını incele →</a>
-    </div>
+  return <GuideLayout base={base} page={timing}>
+    <PageIntro section="İcra takibinde başvuru yolları" title="Süre ve başvuru mercii"
+      actions={<a href={base + "/" + opening}>Örnek takip açılışını incele →</a>}>
+      Önce takip yolunu, ardından işlem ve muhatabı belirleyin. Her satır, süreyi başlatan olayı, başvuru yerini ve kanuni dayanağı birlikte gösterir.
+    </PageIntro>
     <nav className="section-links" aria-label="Süre tablosu bölümleri">{groups.map((group, i) => <a key={group} href={"#grup-" + (i + 1)}>{group}</a>)}</nav>
     {groups.map((group, i) => <section className="reader-section periods" key={group} id={"grup-" + (i + 1)}>
       <h2>{group}</h2>
@@ -124,5 +139,5 @@ export function DeadlinesGuide({ base = "" }: { base?: string }) {
       </table>
     </section>)}
     <p className="reader-note">Takvime her tebligat için ayrı kayıt açın. Özel süreleri, usulsüz tebliğ iddiasını, kararla durdurulan işlemleri ve son güne rastlayan tatili ilgili dosyaya göre inceleyin. <a href={base + "/" + opening + "#sonra"}>Açılış sonrasındaki belge kontrolleri →</a></p>
-  </Reader>;
+  </GuideLayout>;
 }

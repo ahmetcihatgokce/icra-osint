@@ -18,7 +18,7 @@ self.addEventListener("fetch", (event) => {
   )
     return;
   if (
-    !["/", "/takip-acilisi", "/sure-ve-merci"].includes(url.pathname) &&
+    !["/", "/takip-acilisi", "/sure-ve-merci", "/kaynaklar"].includes(url.pathname) &&
     !url.pathname.startsWith("/rehber/") &&
     !url.pathname.startsWith("/_next/static/") &&
     !["/icon.svg", "/manifest.webmanifest"].includes(

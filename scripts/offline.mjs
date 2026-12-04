@@ -6,7 +6,7 @@ const chunks = readdirSync("out/_next/static", {
 })
   .filter((x) => x.isFile() && /\.(css|js|woff2)$/.test(x.name))
   .map((x) => "/" + x.parentPath.replace(/^out\//, "") + "/" + x.name);
-const guides = ["/takip-acilisi", "/sure-ve-merci"];
+const guides = ["/takip-acilisi", "/sure-ve-merci", "/kaynaklar"];
 const assets = readdirSync("public/rehber").map(name => "/rehber/" + name);
 const files = [
   "/",

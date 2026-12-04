@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import catalog from "./catalog.json";
 import Guide from "./guide";
+import { atlas, canonicalBase, home, mountedBase, research, type WorkspaceTab } from "./rehber-adresleri";
+import { GuideLayout, PageIntro } from "./rehber-yerlesimi";
 import { toolSections } from "./arac-dizini";
 
 const norm = (s: string) =>
@@ -11,20 +13,38 @@ const norm = (s: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
 export default function Home() {
-  const [tab, setTab] = useState("Takip rehberi"),
+  const [tab, setTab] = useState<WorkspaceTab>(home),
+    [toolId, setToolId] = useState(""),
     [q, setQ] = useState(""),
     [who, setWho] = useState("Tümü"),
     [access, setAccess] = useState("Tüm erişimler"),
-    [dark, setDark] = useState(false),
     [selected, setSelected] = useState(1);
   useEffect(() => {
-    setDark(localStorage.getItem("icra-theme") === "dark");
+    function readLocation() {
+      const [section, target = ""] = window.location.hash.slice(1).split("/");
+      if (section && section !== home && section !== atlas && section !== research) return;
+      setTab(section === atlas || section === research ? section : home);
+      setToolId(section === research ? target : "");
+      if (section && !target) window.scrollTo(0, 0);
+    }
+    readLocation();
+    window.addEventListener("hashchange", readLocation);
     if (
       process.env.NEXT_PUBLIC_PORTABLE !== "1" &&
       "serviceWorker" in navigator
     )
       navigator.serviceWorker.register("/sw.js").catch(() => {});
+    return () => window.removeEventListener("hashchange", readLocation);
   }, []);
+
+  useEffect(() => {
+    if (tab !== research || !toolId) return;
+    const target = document.getElementById(toolId);
+    if (!target?.closest(".research-lab")) return;
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start" });
+  }, [tab, toolId]);
   const words = norm(q.trim()).split(/\s+/);
   const rows = catalog.filter(
     (r) =>
@@ -44,61 +64,14 @@ export default function Home() {
         (access === "Tüm erişimler" || tool.access.includes(access)) &&
         words.every((word) => norm([tool.name, tool.keywords, ...tool.access, "Tüzel kişi"].join(" ")).includes(word)))
     : [];
-  function openTool(id: string) {
-    setTab("Araştırma araçları");
-    requestAnimationFrame(() => {
-      const target = document.getElementById(id);
-      if (target instanceof HTMLDetailsElement) target.open = true;
-      target?.focus({ preventScroll: true });
-      target?.scrollIntoView({ block: "start" });
-    });
-  }
   const current = rows.find((r) => r.id === selected) || rows[0];
   return (
-    <main data-theme={dark ? "dark" : "light"}>
-      <header>
-        <div className="brand">
-          <b>İ</b> İcra<span>OSINT</span>
-        </div>
-        <nav>
-          {["Takip rehberi", "Kaynak atlası", "Araştırma araçları"].map((x) => (
-            <button
-              aria-current={tab === x ? "page" : undefined}
-              key={x}
-              onClick={() => setTab(x)}
-            >
-              {x}
-            </button>
-          ))}
-        </nav>
-        <button
-          className="theme"
-          aria-label="Temayı değiştir"
-          onClick={() => {
-            setDark(!dark);
-            localStorage.setItem("icra-theme", dark ? "light" : "dark");
-          }}
-        >
-          {dark ? "☀" : "◐"}
-        </button>
-      </header>
-      <div className="wrap">
-        <div hidden={tab !== "Kaynak atlası"}>
-          <div className="hero">
-            <div>
-              <small>TÜRKİYE / ARAŞTIRMA DİZİNİ</small>
-              <h1>
-                Kaynak atlası<span>.</span>
-              </h1>
-              <p>
-                İcra ve alacak araştırmalarında doğru sicile, ilana ve belgeye
-                ulaşın.
-              </p>
-            </div>
-            <div className="seal" aria-hidden="true">
-              §
-            </div>
-          </div>
+    <GuideLayout base={process.env.NEXT_PUBLIC_PORTABLE === "1"
+      ? (typeof window !== "undefined" && window.location.protocol === "file:" ? canonicalBase : mountedBase) : ""} page={tab} workspace>
+        <div hidden={tab !== atlas}>
+          <PageIntro section="Kaynak ve araştırma" title="Kaynak atlası">
+            İcra ve alacak araştırmalarında doğru sicile, ilana ve belgeye ulaşın.
+          </PageIntro>
           <div className="bar">
             <label className="search">
               ⌕{" "}
@@ -140,7 +113,7 @@ export default function Home() {
           {tools.length > 0 && (
             <section className="tool-matches" aria-label="Eşleşen araştırma araçları">
               <h2>Araştırma araçlarında</h2>
-              <ul>{tools.map((tool) => <li key={tool.id}><button onClick={() => openTool(tool.id)}>{tool.name} →</button></li>)}</ul>
+              <ul>{tools.map((tool) => <li key={tool.id}><a href={"#" + research + "/" + tool.id}>{tool.name} →</a></li>)}</ul>
             </section>
           )}
           {(rows.length > 0 || tools.length === 0) && <div className="columns">
@@ -223,21 +196,11 @@ export default function Home() {
             </article>
           </div>}
         </div>
-        <div hidden={tab !== "Takip rehberi"}>
+        <div hidden={tab !== home}>
           <Guide />
         </div>
-        <div hidden={tab !== "Araştırma araçları"}><ResearchLab /></div>
-      </div>
-      <aside>
-        {process.env.NEXT_PUBLIC_PORTABLE !== "1" && (
-          <a href="/kaynaklar">Tüm kaynaklar</a>
-        )}
-        İcraOSINT　·　acgokce　 /　{" "}
-        <a href="https://github.com/ahmetcihatgokce/icra-osint">
-          Kaynak kodu ↗
-        </a>
-      </aside>
-    </main>
+        <div hidden={tab !== research}><ResearchLab /></div>
+    </GuideLayout>
   );
 }
 
@@ -292,8 +255,8 @@ function ResearchLab() {
   }
   const link = (name:string,url:string) => <a href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>;
   const common = " Sadece kamuya açık kurumsal kayıtları kullan. Özel kişisel veri, dosya numarası, erişim bilgisi veya meslek sırrı isteme; kaynak uydurma. Bulguları araştırma ipucu olarak değerlendir.";
-  return <article className="journey guide">
-    <div className="hero"><div><small>UYGULAMALI OSINT / TÜZEL KİŞİLER</small><h1>Araştırma araçları<span>.</span></h1><p>Mevcut kaynak atlasını nasıl kullanacağınızı gösteren yöntemler, hazır komutlar ve promptlar.</p></div></div>
+  return <article className="journey guide research-lab">
+    <PageIntro section="Kaynak ve araştırma" title="Araştırma araçları">Tüzel kişiler için araştırma yöntemleri, arama komutları ve belge doğrulama araçları.</PageIntro>
     <p role="status" aria-live="polite">{status}</p>
     <section><h2>İcra araştırmasının sırası</h2><p>Mevcut Takip rehberi ve Kaynak atlası ile birlikte kullanın. Bu sıra eğitim amaçlı bir kontrol listesidir; her dosyada bütün işlemler gerekli olmayabilir.</p><ol>
       <li><strong>Dosyanın hukuki durumunu kontrol et.</strong> Takip türü, tebliğ, kesinleşme veya icra edilebilirlik, haciz talebinin şartları ve varsa durdurma kararları.</li>
