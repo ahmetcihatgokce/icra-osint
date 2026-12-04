@@ -1,0 +1,547 @@
+<!doctype html><html lang="tr"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Türkiye araştırma kaynakları | İcraOSINT</title><meta name="description" content="İcra ve alacak araştırması için kurumlar, kayıt türleri, erişim şartları ve resmî başvuru adresleri."/><link rel="canonical" href="https://acgokce.vercel.app/icra-osint/kaynaklar"/><meta property="og:title" content="Türkiye araştırma kaynakları | İcraOSINT"/><meta property="og:description" content="İcra ve alacak araştırması için kurumlar, kayıt türleri, erişim şartları ve resmî başvuru adresleri."/><meta property="og:url" content="https://acgokce.vercel.app/icra-osint/kaynaklar"/><style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.55 Arial,
+    sans-serif;
+}
+main {
+  --bg: #f4f2ec;
+  --panel: #fffcf6;
+  --ink: #132b40;
+  --muted: #526575;
+  --line: #cec9b9;
+  --gold: #886b30;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+main[data-theme="dark"] {
+  --bg: #0d2030;
+  --panel: #142c3d;
+  --ink: #f1eee6;
+  --muted: #cad1d4;
+  --line: #435766;
+  --gold: #e0bd77;
+  color-scheme: dark;
+}
+header,
+aside {
+  background: #102a3d;
+  color: #f7f3e8;
+  display: flex;
+  align-items: center;
+  padding: 18px max(5vw, 20px);
+  gap: 36px;
+}
+header {
+  border-bottom: 3px solid #b59454;
+}
+.brand {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+.brand span,
+h1 span {
+  color: #bea469;
+}
+.brand b {
+  display: inline-grid;
+  place-items: center;
+  font: italic 30px Georgia;
+  color: #e3c686;
+  border: 1px solid #bea469;
+  width: 36px;
+  height: 40px;
+  margin-right: 6px;
+}
+nav,
+.filters,
+.bar,
+.tags {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button,
+select,
+input,
+textarea {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 8px 12px;
+}
+button:hover,
+a:hover {
+  text-decoration: underline;
+}
+nav button,
+.theme {
+  color: #f5f1e8;
+  background: none;
+  border-color: transparent;
+}
+nav button[aria-current="page"] {
+  border-bottom: 2px solid #c4a15f;
+  border-radius: 0;
+}
+.theme {
+  margin-left: auto;
+  font-size: 22px;
+}
+.wrap {
+  max-width: 1240px;
+  margin: auto;
+  padding: 32px 5% 48px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #17364b;
+  color: #fff9e8;
+  border-radius: 10px;
+  padding: 34px 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-image: repeating-linear-gradient(
+    130deg,
+    transparent 0 41px,
+    #ffffff07 41px 42px
+  );
+}
+small {
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  font-size: 11px;
+  font-weight: bold;
+}
+.hero small {
+  color: #e3c58b;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  margin: 12px 0;
+}
+h1 {
+  font-size: clamp(40px, 5vw, 68px);
+}
+h2 {
+  font-size: 34px;
+}
+.hero p {
+  color: #dce3e3;
+  margin: 6px 0;
+}
+.seal {
+  border: 1px solid #ab9364;
+  border-radius: 50%;
+  outline: 1px solid #ab936460;
+  outline-offset: 8px;
+  width: 95px;
+  height: 95px;
+  text-align: center;
+  font: 68px/95px Georgia;
+  color: #d7bd84;
+}
+.bar {
+  margin: 24px 0 12px;
+}
+.search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding-left: 12px;
+}
+.search input {
+  border: 0;
+  min-width: 0;
+  width: 100%;
+}
+.filters {
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.filters span {
+  margin-left: auto;
+  color: var(--muted);
+}
+.filters button[aria-pressed="true"],
+.primary {
+  background: #17364b;
+  color: white;
+  border: 1px solid #17364b;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.85fr) 1.65fr;
+  gap: 20px;
+  align-items: start;
+}
+.tree,
+.card,
+.guide section,
+.desk section,
+form {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 24px;
+  border-radius: 8px;
+}
+.tree summary {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 6px 0;
+}
+.tree > small {
+  display: block;
+  margin-bottom: 12px;
+}
+.branch {
+  margin-left: 12px;
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.branch summary {
+  font-size: 14px;
+}
+.branch button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+  font-size: 14px;
+  padding: 6px;
+}
+.branch .sel {
+  background: #b49b5528;
+  color: var(--gold);
+  font-weight: bold;
+}
+.card {
+  border-top: 3px solid #ab8a48;
+  padding: 30px;
+}
+.tags {
+  flex-wrap: wrap;
+}
+.tags em {
+  font: 12px Arial;
+  padding: 5px 9px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  color: var(--gold);
+}
+p {
+  color: var(--muted);
+}
+h3 {
+  font-size: 18px;
+  margin: 22px 0 7px;
+}
+.primary {
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 4px;
+}
+.card footer {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+a {
+  color: inherit;
+}
+.guide,
+.desk {
+  max-width: 900px;
+  margin: auto;
+}
+.guide section,
+.desk section,
+form {
+  margin: 14px 0;
+}
+.desk label {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+}
+.formgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+.desk input,
+.desk select,
+.desk textarea {
+  width: 100%;
+  min-width: 0;
+}
+.desk textarea {
+  min-height: 70px;
+}
+.hash,
+blockquote,
+.print {
+  overflow-wrap: anywhere;
+}
+blockquote {
+  max-height: 220px;
+  overflow: auto;
+  margin: 14px 0;
+  padding: 16px;
+  border-left: 3px solid var(--gold);
+}
+.map {
+  width: 100%;
+  max-height: 500px;
+}
+.map g[role="button"] {
+  cursor: pointer;
+}
+aside {
+  font-size: 13px;
+  gap: 6px;
+}
+.print,
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  header {
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 12px 16px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  nav button {
+    font-size: 14px;
+  }
+  .wrap {
+    padding: 16px;
+  }
+  .hero,
+  .card,
+  .tree {
+    padding: 20px;
+  }
+  .seal {
+    display: none;
+  }
+  .columns,
+  .formgrid {
+    grid-template-columns: 1fr;
+  }
+  .tree {
+    max-height: 270px;
+    overflow: auto;
+  }
+  .bar {
+    flex-wrap: wrap;
+  }
+  .bar select {
+    max-width: 43%;
+  }
+  .filters {
+    gap: 5px;
+  }
+  .filters button {
+    padding: 6px 8px;
+  }
+}
+@media print {
+  header,
+  aside,
+  .desk,
+  .guide,
+  .hero {
+    display: none !important;
+  }
+  .print {
+    display: block !important;
+  }
+  .wrap,
+  main {
+    background: white;
+    color: black;
+    padding: 0;
+  }
+  .print section {
+    break-inside: avoid;
+    border-bottom: 1px solid gray;
+  }
+  .print p {
+    color: black;
+    margin: 4px;
+  }
+}
+.journey .columns{margin-top:20px}.stages{display:flex;align-items:stretch;flex-direction:column;gap:4px}.stages button{color:var(--ink);text-align:left;background:none;border:0}.stages button[aria-current=step]{background:#b49b5530;font-weight:bold}.journey li{margin-bottom:12px}.journey ol,.journey ul{padding-left:22px}.journey .card{overflow-wrap:anywhere}@media(max-width:700px){.stages{max-height:none;display:grid;grid-template-columns:1fr 1fr}.stages button{padding:6px;font-size:13px}}
+
+.tool-matches { padding:16px 20px; border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:6px; background:var(--panel); }
+.tool-matches { margin-bottom:18px; }
+.tool-matches h2 { margin:0 0 8px; font-size:24px; }
+.tool-matches ul, .document-links { list-style:none; padding:0; margin:0; }
+.tool-matches ul { display:flex; flex-wrap:wrap; gap:8px; }
+.field-guide a:focus-visible, .field-guide summary:focus-visible, .guide [tabindex="-1"]:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+.skip, .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.skip:focus { z-index:1; width:auto; height:auto; clip-path:none; padding:10px; background:var(--panel); }
+.section-links { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:8px 18px; padding:15px 0; }
+.section-links a, .text-action, .document-links li > a { font-weight:600; text-underline-offset:3px; }
+.reader-section { margin:32px 0; padding:0; scroll-margin-top:18px; }
+.reader-section h2 { font-size:clamp(27px,3.1vw,37px); }
+.reader-section p { margin:8px 0 12px; }
+.routes details, .document-links li { padding:13px 0; border-bottom:1px solid var(--line); }
+.routes summary { font-weight:700; cursor:pointer; }
+.routes details[open] { border-left:3px solid var(--gold); padding-left:15px; }
+.illustrated { display:grid; grid-template-columns:minmax(0, .87fr) minmax(0,1.13fr); align-items:start; gap:clamp(18px,4vw,38px); }
+.illustrated figure { margin:12px 0; max-width:520px; }
+.illustrated img { display:block; width:100%; height:auto; border-radius:5px; border:1px solid var(--line); }
+.illustrated figcaption, .document-links span { display:block; margin-top:5px; color:var(--muted); font-size:.9rem; }
+.illustrated ul { padding-left:1.3em; }
+.reader-note { padding:15px 20px; border-left:4px solid var(--gold); background:var(--panel); }
+.reader-note p:last-child { margin-bottom:0; }
+.filing-steps { padding:0 0 0 2rem; }
+.filing-steps li { padding:4px 0 8px .4rem; border-bottom:1px solid var(--line); }
+.filing-steps li::marker { font-weight:bold; color:var(--gold); }
+.filing-steps summary { padding:10px 0; font-weight:700; cursor:pointer; }
+.filing-example { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); margin:10px 0 15px; border:1px solid var(--line); border-radius:6px; background:var(--panel); }
+.filing-example div { padding:12px 16px; }
+.filing-example dt { font-size:.85rem; color:var(--muted); }
+.filing-example dd { color:var(--ink); margin:3px 0 0; font-weight:600; }
+.periods table { width:100%; border-collapse:collapse; font-size:.94rem; background:var(--panel); }
+.periods th, .periods td { padding:14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.periods thead { background:#19364a; color:white; }
+.periods tbody th { width:31%; font-weight:normal; }
+.periods th span { display:block; margin-top:8px; color:var(--muted); }
+.periods th span b { display:block; color:var(--ink); font-weight:normal; font-size:.8rem; }
+.periods td.period-length { width:16%; color:var(--gold); }
+.periods td p { margin:6px 0; }
+@media(max-width:700px) {
+  .illustrated { grid-template-columns:1fr; }
+  .illustrated { gap:0; }
+  .section-links { gap:8px 14px; }
+  .periods table, .periods tbody, .periods tr, .periods tbody th, .periods td { display:block; width:100%; }
+  .periods thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .periods tr { padding:12px 14px; border:1px solid var(--line); margin-bottom:10px; }
+  .periods tbody th, .periods td, .periods td.period-length { border:0; width:auto; padding:4px 0; }
+  .periods .period-length::before { content:"Süre · "; }
+  .periods th span b { display:inline; margin-right:3px; }
+}
+@media print {
+  .field-guide { --ink:black; --muted:#222; --panel:white; --gold:#333; background:white; color:black; }
+  .field-guide nav, .site-footer, .field-guide .primary, .field-guide .text-action { display:none; }
+  .field-guide h2, .field-guide h3 { break-after:avoid; }
+  .field-guide img { max-height:7cm; width:auto; max-width:100%; }
+  .field-guide figure, .periods tr { break-inside:avoid; }
+  .periods thead { display:table-header-group; color:black; background:white; }
+}
+
+.site-width {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+.site-header { display:block; padding:0; }
+.header-inner {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"brand menu actions";
+  align-items:center;
+  gap:24px;
+  padding-block:13px;
+}
+.site-header .brand { grid-area:brand; color:#fff8e9; text-decoration:none; }
+.site-nav { grid-area:menu; display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; justify-content:center; }
+.nav-group { border-left:1px solid #62717b; padding-left:15px; }
+.nav-caption { display:block; color:#e4c78c; font-size:.72rem; font-weight:bold; letter-spacing:.07em; text-transform:uppercase; }
+.site-nav ul { list-style:none; display:flex; flex-wrap:wrap; margin:3px 0 0; padding:0; gap:0 6px; }
+.site-nav a { display:inline-flex; align-items:center; min-height:34px; padding:2px 6px; border-bottom:2px solid transparent; color:#fff9ec; text-decoration:none; font-size:.9rem; }
+.site-nav a:hover { background:#ffffff14; text-decoration:underline; text-underline-offset:4px; }
+.site-nav a[aria-current="page"] { border-color:#e7c17a; background:#ffffff12; font-weight:700; }
+.site-actions { grid-area:actions; display:flex; align-items:center; gap:8px; justify-self:end; }
+.personal-home { border:1px solid #a99b77; border-radius:5px; padding:7px 11px; color:#fff5df; text-decoration:none; font-size:.87rem; white-space:nowrap; }
+.personal-home:hover { background:#ffffff12; text-decoration:underline; }
+.site-actions .theme { margin:0; background:transparent; color:#f9efda; min-height:38px; min-width:36px; padding:3px 7px; }
+.site-header :focus-visible { outline:2px solid #f3d389; outline-offset:3px; }
+.site-content { min-height:60vh; padding-block:clamp(16px,2.5vw,32px) 44px; }
+.site-content:focus:not(:focus-visible) { outline:none; }
+.research-lab.guide { max-width:none; }
+.research-lab section > p { max-width:87ch; }
+.hero h1 { margin:8px 0; }
+.hero small { text-transform:uppercase; }
+.hero p { max-width:75ch; }
+.hero-actions { display:flex; gap:8px 18px; flex-wrap:wrap; align-items:center; margin-top:17px; }
+.hero-actions a { color:#fff5df; padding:5px 0; text-underline-offset:4px; font-weight:bold; }
+.hero-actions a:first-child { border-radius:5px; background:#f6e7c5; color:#17364b; padding:8px 13px; text-decoration:none; }
+.hero-actions a:first-child:hover { text-decoration:underline; }
+.directory-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:20px; }
+.directory-list .card { padding:clamp(16px,2vw,26px); }
+.directory-list h2 { font-size:26px; }
+.tool-matches a { display:inline-block; padding:7px 12px; border:1px solid var(--line); border-radius:5px; text-decoration:none; }
+.tool-matches a:hover { text-decoration:underline; }
+.site-footer { background:#102a3d; color:#f7f3e8; }
+.site-footer .site-width { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding-block:17px; font-size:.88rem; }
+@media (max-width:1100px) {
+  .header-inner { grid-template-columns:1fr auto; grid-template-areas:"brand actions" "menu menu"; gap:8px 16px; }
+  .site-nav { justify-content:flex-start; gap:14px 28px; }
+  .nav-group { border:0; padding:0; }
+}
+@media (max-width:700px) {
+  .site-nav { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:12px; }
+  .site-nav ul { display:flex; flex-direction:column; gap:0; }
+  .site-nav a { min-height:34px; padding-inline:4px; }
+  .site-header .brand { font-size:21px; }
+  .site-header .brand b { width:28px; height:32px; font-size:24px; margin-right:3px; }
+  .site-actions { gap:3px; }
+  .personal-home { padding:6px 8px; font-size:.8rem; }
+  .directory-list { grid-template-columns:1fr; }
+}
+@media print {
+  .site-header, .site-footer, .hero-actions { display:none !important; }
+  .site-width { width:100%; max-width:none; padding:0; }
+  .site-content .hero { display:block !important; padding:0; color:black; background:white; }
+  .site-content .hero p, .site-content .hero small { color:black; }
+  .filing-steps details::details-content { display:contents; content-visibility:visible; }
+}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Türkiye araştırma kaynakları | İcraOSINT","description":"İcra ve alacak araştırması için kurumlar, kayıt türleri, erişim şartları ve resmî başvuru adresleri.","url":"https://acgokce.vercel.app/icra-osint/kaynaklar","inLanguage":"tr","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"İcraOSINT","url":"https://acgokce.vercel.app/icra-osint"}}</script></head><body><main class="guide-site field-guide"><a class="skip" href="#icerik">İçeriğe geç</a><header class="site-header"><div class="site-width header-inner"><a class="brand" href="/icra-osint" aria-label="İcraOSINT ana sayfası"><b aria-hidden="true">İ</b> İcra<span>OSINT</span></a><nav class="site-nav" aria-label="İcraOSINT bölümleri"><div class="nav-group" role="group" aria-label="İcra takibi"><span class="nav-caption">İcra takibi</span><ul><li><a href="/icra-osint">Takip rehberi</a></li><li><a href="/icra-osint/takip-acilisi">Takip açılışı</a></li><li><a href="/icra-osint/sure-ve-merci">Süre ve merci</a></li></ul></div><div class="nav-group" role="group" aria-label="Kaynak ve araştırma"><span class="nav-caption">Kaynak ve araştırma</span><ul><li><a href="/icra-osint#kaynak-atlasi">Kaynak atlası</a></li><li><a href="/icra-osint#arastirma-araclari">Araştırma araçları</a></li><li><a href="/icra-osint/kaynaklar" aria-current="page">Kaynak listesi</a></li></ul></div></nav><div class="site-actions"><a class="personal-home" href="https://acgokce.vercel.app/"><span aria-hidden="true">← </span>acgokce ana sayfa</a><button type="button" class="theme" data-reader-theme="" aria-label="Temayı değiştir">◐</button></div></div></header><div class="site-width site-content" id="icerik" tabindex="-1"><div class="hero"><div><small>Kaynak ve araştırma</small><h1>Kaynak listesi<span aria-hidden="true">.</span></h1><p>Türkiye’de icra ve alacak araştırması için kurumlar, kayıt türleri ve erişim şartları.</p><div class="hero-actions"><a href="/icra-osint#kaynak-atlasi">Kaynak atlasında ara →</a></div></div></div><div class="directory-list"><section class="card"><small>Tüzel kişi / Sicil ve tescil</small><h2>Türkiye Ticaret Sicili Gazetesi</h2><p class="tags"><em>Ücretsiz</em><em>Üyelik</em><em>Ücretli</em></p><p>Kuruluş, sermaye, unvan, temsil ve tasfiye ilanlarını tarih sırasıyla inceleyin.</p><p>TTSG hesabı veya e-Devlet ile giriş yapılır. Onaylı suret ayrıca ücretlidir. Sicil müdürlüğü ve numarasını eşleştirin.</p><a href="https://www.turkiye.gov.tr/tobb-turkiye-ticaret-sicili-gazetesi-4864" rel="noreferrer">Türkiye Ticaret Sicili Gazetesi ↗</a><p><a href="https://www.ticaretsicil.gov.tr/">TOBB Gazete Portalı (alternatif giriş) ↗</a></p></section><section class="card"><small>Tüzel kişi / Sicil ve tescil</small><h2>MERSİS</h2><p class="tags"><em>Üyelik</em></p><p>Şirket kaydını ve sicil kimliğini kontrol edin.</p><p>Firma arama için oturum açılır. Temsil ve tescil işlemleri ilgili role bağlıdır.</p><a href="https://mersis.ticaret.gov.tr/" rel="noreferrer">MERSİS ↗</a></section><section class="card"><small>Tüzel kişi / Sicil ve tescil</small><h2>e-Devlet şirket sorgulama</h2><p class="tags"><em>Ücretsiz</em><em>Üyelik</em></p><p>Ticari işletme ve şirket kaydını Bakanlığın hizmetinden inceleyin.</p><p>Kimlik doğrulaması gerekir. Görülebilen alanlarla sınırlı çalışın.</p><a href="https://www.turkiye.gov.tr/gtb-ticari-isletme-ve-sirket-sorgulama" rel="noreferrer">e-Devlet şirket sorgulama ↗</a></section><section class="card"><small>Tüzel kişi / Sicil ve tescil</small><h2>Ticaret sicili müdürlükleri</h2><p class="tags"><em>Ücretli</em></p><p>TTK m.35 uyarınca sicil belgesini inceleme ve onaylı suret isteme yolunu bulun.</p><p>Ücret etiketi onaylı suret içindir. İlgili müdürlükten güncel gideri öğrenin.</p><a href="https://dabm.ticaret.gov.tr/ic-ticaret/ticaret-sicili" rel="noreferrer">Ticaret sicili müdürlükleri ↗</a></section><section class="card"><small>Tüzel kişi / İhale ve finans</small><h2>EKAP ihale arama</h2><p class="tags"><em>Ücretsiz</em></p><p>İhale kayıt numarasıyla ilanı ve yayımlanmış sonuçları inceleyin.</p><p>Sonuç ilanı, yüklenicinin bugün muaccel bir alacağı olduğunu tek başına göstermez.</p><a href="https://ekap.kik.gov.tr/ekap/ortak/ihalearama/index.html" rel="noreferrer">EKAP ihale arama ↗</a></section><section class="card"><small>Tüzel kişi / İhale ve finans</small><h2>KAP bildirim sorgusu</h2><p class="tags"><em>Ücretsiz</em></p><p>KAP kapsamındaki şirketlerin finansal rapor ve özel durum açıklamalarına ulaşın.</p><p>Konsolide tablonun dönemini, para birimini ve bağımsız denetim kapsamını kaydedin.</p><a href="https://kap.org.tr/tr/bildirim-sorgu" rel="noreferrer">KAP bildirim sorgusu ↗</a></section><section class="card"><small>Tüzel kişi / Fikrî mülkiyet</small><h2>TÜRKPATENT araştırma</h2><p class="tags"><em>Ücretsiz</em></p><p>Marka, patent ve tasarım için ilgili sekmede başvuru sahibi ve numara ile arayın.</p><p>Başvuru, tescil ve güncel hak sahipliği farklı aşamalardır. Devir ve yenilemeleri inceleyin.</p><a href="https://www.turkpatent.gov.tr/research" rel="noreferrer">TÜRKPATENT araştırma ↗</a></section><section class="card"><small>Tüzel kişi / Oda ve sektör</small><h2>İstanbul Ticaret Odası</h2><p class="tags"><em>Ücretsiz</em></p><p>Sicil numarası, ticaret unvanı veya meslek grubu üzerinden oda kaydını bulun.</p><p>Tekil sorguyu kullanın. Faaliyet kodu fiilî faaliyet veya varlık sahipliği kanıtı değildir.</p><a href="https://bilgibankasi.ito.org.tr/tr/bilgi-bankasi/firma-bilgileri" rel="noreferrer">İstanbul Ticaret Odası ↗</a></section><section class="card"><small>Tüzel kişi / Oda ve sektör</small><h2>Sakarya Ticaret ve Sanayi Odası</h2><p class="tags"><em>Ücretsiz</em></p><p>Üye ve firma arama bölümünde Sakarya oda kaydını inceleyin.</p><p>Kaydın tarihini ve sicil numarasını kontrol edin. Adres kaydı fiilî haciz mahallini kanıtlamaz.</p><a href="https://www.satso.org.tr/" rel="noreferrer">Sakarya Ticaret ve Sanayi Odası ↗</a></section><section class="card"><small>Tüzel kişi / Oda ve sektör</small><h2>TOBB Sanayi Veritabanı</h2><p class="tags"><em>Ücretsiz</em><em>Üyelik</em></p><p>Ürün, sektör ve kapasiteye ilişkin yayımlanan istatistikleri araştırın.</p><p>Açık istatistik ile abonelik gerektiren ayrıntılı kayıtların kapsamı farklıdır.</p><a href="https://sanayi.org.tr/" rel="noreferrer">TOBB Sanayi Veritabanı ↗</a></section><section class="card"><small>Tüzel kişi / İhale ve finans</small><h2>Findeks Risk Raporu</h2><p class="tags"><em>Ücretli</em><em>Üyelik</em><em>Özel yetki</em></p><p>Ticari değerlendirmede raporun temin koşullarını inceleyin.</p><p>Üçüncü kişinin raporu için ilgili kişinin veya şirketin onayı gerekir. Ürün bedelini işlem ekranında kontrol edin.</p><a href="https://www.findeks.com/" rel="noreferrer">Findeks Risk Raporu ↗</a></section><section class="card"><small>Tüzel kişi / Adli ilanlar</small><h2>Konkordato ve mühlet ilanları</h2><p class="tags"><em>Ücretsiz</em></p><p>Mahkeme, esas numarası ve ilan tarihiyle mühlet ve sonraki kararları karşılaştırın.</p><p>Eski bir ilan güncel mühlet durumunu göstermez. Kararın kapsamını dosyadan kontrol edin.</p><a href="https://www.ilan.gov.tr/ilan/kategori/49/konkordato-ve-muhlet-iik-288inci-md" rel="noreferrer">Konkordato ve mühlet ilanları ↗</a></section><section class="card"><small>Tüzel kişi / Adli ilanlar</small><h2>İflas ve tasfiye ilanları</h2><p class="tags"><em>Ücretsiz</em></p><p>Tasfiye, sıra cetveli ve iflas ilanlarının tarih ve merciini belirleyin.</p><p>İlan numarası ve dosya numarasını ayırın. Portal erişimi kesintili olabilir.</p><a href="https://www.ilan.gov.tr/ilan/kategori/50/iflas-ve-tasfiye-ilanlari" rel="noreferrer">İflas ve tasfiye ilanları ↗</a></section><section class="card"><small>Tüzel kişi / Kamu kurumları ve yazışma</small><h2>DETSİS – Devlet Teşkilatı Merkezi Kayıt Sistemi</h2><p class="tags"><em>Ücretsiz</em></p><p>Kamu kurum ve birimlerinin resmî adını, DETSİS numarasını ve teşkilat yapısını araştırın. İİK m. 89/1 haciz ihbarnamesi, müzekkere ve diğer icra yazışmalarında doğru kamu kurumunu ve birimini belirlemek için yararlanın.</p><p>Açık kurum sorgusu içindir; yetkili işlemler ve web servis erişimi ayrı yetki gerektirebilir. Adres ve KEP bilgilerini mevcutsa kontrol edin, gerektiğinde kurumdan doğrulayın. Kurum kaydı borçlunun alacağını veya haczedilebilir bir hakkını tek başına kanıtlamaz.</p><a href="https://detsis.gov.tr/" rel="noreferrer">DETSİS – Devlet Teşkilatı Merkezi Kayıt Sistemi ↗</a></section><section class="card"><small>Gerçek kişi / Dosya erişimi</small><h2>e-Devlet icra dosyası</h2><p class="tags"><em>Ücretsiz</em><em>Üyelik</em><em>Özel yetki</em></p><p>Tarafı olduğunuz icra dosyalarını kendi hesabınızda inceleyin.</p><p>Hizmet kişiye özeldir. Başkasının hesabını veya kimlik bilgilerini kullanmayın.</p><a href="https://www.turkiye.gov.tr/adalet-icra-dosyasi-sorgulama" rel="noreferrer">e-Devlet icra dosyası ↗</a></section><section class="card"><small>Gerçek kişi / Dosya erişimi</small><h2>UYAP Avukat Portal</h2><p class="tags"><em>Üyelik</em><em>Özel yetki</em></p><p>Dosya kapsamında avukatın yetkili olduğu işlemler için resmî portala geçin.</p><p>Mesleki kimlik ve işlem yetkisi gerekir. Erişim yetkisini her dosya için ayrıca kontrol edin.</p><a href="https://avukat.uyap.gov.tr/" rel="noreferrer">UYAP Avukat Portal ↗</a></section><section class="card"><small>Gerçek kişi / Dosya erişimi</small><h2>UYAP Vatandaş Portal</h2><p class="tags"><em>Ücretsiz</em><em>Üyelik</em><em>Özel yetki</em></p><p>Kendi dosyanızın taraf ve safahat bilgilerine erişin.</p><p>Kimlik doğrulama yöntemi ve dosya rolü görüntülenebilen içeriği belirler.</p><a href="https://vatandas.uyap.gov.tr/" rel="noreferrer">UYAP Vatandaş Portal ↗</a></section><section class="card"><small>Gerçek kişi / Miras işlemleri</small><h2>Murise ait icra dosyaları</h2><p class="tags"><em>Ücretsiz</em><em>Üyelik</em><em>Özel yetki</em></p><p>Mirasçısı olduğunuz kişiye ait dosyalar için resmî başvuru kanalını açın.</p><p>Yalnız hizmetin doğruladığı mirasçılık kapsamında kullanın.</p><a href="https://www.turkiye.gov.tr/adalet-murise-ait-icra-dosyasi-sorgulama" rel="noreferrer">Murise ait icra dosyaları ↗</a></section><section class="card"><small>Gerçek kişi / Belge denetimi</small><h2>Barkodlu belge doğrulama</h2><p class="tags"><em>Ücretsiz</em></p><p>Hukuka uygun edinilen e-Devlet belgesini düzenleyen hizmet üzerinden kontrol edin.</p><p>Barkod ve istenen ek verileri yalnızca resmî doğrulama sayfasına girin.</p><a href="https://www.turkiye.gov.tr/belge-dogrulama" rel="noreferrer">Barkodlu belge doğrulama ↗</a></section><section class="card"><small>Genel kaynaklar / Taşınmaz ve tapu</small><h2>UHAP – TBB TAKPAS sorgulama (TAKBAS)</h2><p class="tags"><em>Üyelik</em><em>Özel yetki</em></p><p>Avukatlar UHAP üzerinden, mesleki görevleriyle bağlantılı tapu ve kadastro bilgilerine yetkileri ölçüsünde ulaşabilir. İcra dosyasında hukuki ilgiyi belgeleyerek taşınmaz araştırmasına yönelik resmî kanalı kullanın.</p><p>Herkese açık bir malvarlığı sorgusu değildir. Mesleki kimlik, hukuki ilgi, gerekli belge veya vekâletname, elektronik onay ve sistemin güncel koşulları aranır. Sorgu kapsamı yetkiye göre değişir; ücret varsa işlem ekranından kontrol edin. Verileri amaç dışında kullanmayın veya paylaşmayın.</p><a href="https://www.uhap.com.tr/#/kullanici/giris/" rel="noreferrer">UHAP – TBB TAKPAS sorgulama (TAKBAS) ↗</a></section><section class="card"><small>Genel kaynaklar / Tebligat ve süreler</small><h2>PTT – Tebligat ve gönderi durum sorgulama</h2><p class="tags"><em>Ücretsiz</em></p><p>e-Devlet’te PTT Kayıtlı Gönderi Takibi hizmetine dosyadaki barkodu girerek fiziki tebligatın dağıtım, teslim, iade ve mazbatanın mercie dönüş durumunu kontrol edin. Dosyadaki barkodla eşleştirin.</p><p>Takip ekranı tek başına usulüne uygun tebliği veya kesin süre başlangıcını kanıtlamaz. Tebliğ mazbatasını ve UYAP dosyasını inceleyin. Elektronik tebligat için UETS delil kayıtları ayrı değerlendirilir.</p><a href="https://www.turkiye.gov.tr/ptt-gonderi-takip" rel="noreferrer">PTT – Tebligat ve gönderi durum sorgulama ↗</a></section><section class="card"><small>Genel kaynaklar / İcra daireleri ve ödeme</small><h2>İcra daireleri – Hesap ve vergi numaraları</h2><p class="tags"><em>Ücretsiz</em></p><p>Adalet Bakanlığı İcra İşleri Dairesi Başkanlığının il ve daire bazlı listesinde banka, IBAN, vergi numarası, vergi dairesi ve hesap türü bilgilerini kontrol edin.</p><p>Ödeme öncesinde dairenin güncel hesabını ve emanet, harç veya cezaevi hesabı ayrımını UYAP ya da ilgili daire ile teyit edin. Dosya numarasını ve ödeme açıklamasını doğru girin. Bu rehber ödeme almaz veya IBAN kopyalamaz.</p><a href="https://iidb.adalet.gov.tr/Home/SSSorularDetay/18" rel="noreferrer">İcra daireleri – Hesap ve vergi numaraları ↗</a></section><section class="card"><small>Genel kaynaklar / Delil ve belge</small><h2>Türkiye Noterler Birliği – e-Tespit</h2><p class="tags"><em>Ücretli</em></p><p>İnternet ortamındaki ilan, sayfa, paylaşım veya diğer erişilebilir dijital içeriklerin noterlik aracılığıyla tespit edilmesi için elektronik tespit sürecini başlatın. Değişebilecek içeriklerin delil olarak korunmasına yardımcı olabilir.</p><p>Başvuru ve noterlik işlemi ayrı aşamalardır; güncel noterlik tarifesi ve işlem koşulları geçerlidir. Tespit içeriğin doğruluğunu veya hukuka uygunluğunu kendiliğinden ispatlamaz. Yetkisiz içerik erişimi ve kişisel veri ihlalinden kaçının.</p><a href="https://e-tespit.org.tr/etespit-frontend/" rel="noreferrer">Türkiye Noterler Birliği – e-Tespit ↗</a></section><section class="card"><small>Genel kaynaklar / Adli ilanlar</small><h2>ilan.gov.tr – Resmî ilan portalı</h2><p class="tags"><em>Ücretsiz</em></p><p>Basın İlan Kurumunun portalında icra, ihale, tebligat, konkordato, iflas ve diğer resmî ilanları kelime, ilan numarası, tarih veya kurum filtreleriyle araştırın.</p><p>İlanın tarihi, dosya numarası, merci ve sonraki düzeltmeleri kontrol edin. Satışa katılmak için ilgili UYAP e-Satış kaydını inceleyin; ilan tek başına güncel dosya durumunu göstermez.</p><a href="https://www.ilan.gov.tr/" rel="noreferrer">ilan.gov.tr – Resmî ilan portalı ↗</a></section><section class="card"><small>Genel kaynaklar / Mevzuat</small><h2>2004 sayılı İcra ve İflas Kanunu (İİK)</h2><p class="tags"><em>Ücretsiz</em></p><p>Takip yolları, süreler, itiraz, haciz, üçüncü kişilere ihbarname, satış ve dosya kapanışı işlemlerinin kanuni dayanaklarını resmî Mevzuat Bilgi Sistemi üzerinden inceleyin.</p><p>İşlem tarihindeki yürürlük durumunu, değişiklikleri, geçici maddeleri ve ilgili yargı kararlarını ayrıca değerlendirin. Tek başına genel kanun metni somut dosya için hukuki görüş yerine geçmez.</p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&amp;MevzuatTur=1&amp;MevzuatTertip=3" rel="noreferrer">2004 sayılı İcra ve İflas Kanunu (İİK) ↗</a></section><section class="card"><small>Tüzel kişi / E-ticaret ve işletme kayıtları</small><h2>ETBİS – Kayıtlı site sorgulama</h2><p class="tags"><em>Ücretsiz</em></p><p>Ticaret Bakanlığının Elektronik Ticaret Bilgi Sisteminde e-ticaret sitesi, mobil uygulama ve kayıtlı işletme unvanını araştırın. Ticari muhatap tespitinde sicil ve diğer resmî kayıtlarla karşılaştırın.</p><p>ETBİS kaydı sitenin güvenilirliğini, hukuka uygunluğunu, güncel borç durumunu veya malvarlığını garanti etmez. Kayıt bulunmaması tek başına hukuka aykırılık kanıtı değildir.</p><a href="https://etbis.ticaret.gov.tr/tr/SiteSorgulama" rel="noreferrer">ETBİS – Kayıtlı site sorgulama ↗</a></section></div></div><footer class="site-footer"><div class="site-width"><a href="/icra-osint">İcraOSINT ana rehberi</a><a href="https://github.com/ahmetcihatgokce/icra-osint">GitHub kaynak kodu ↗</a></div></footer></main><script>const main = document.querySelector("main");
+const button = document.querySelector("[data-reader-theme]");
+try { main.dataset.theme = localStorage.getItem("icra-theme") || "light"; } catch {}
+button.addEventListener("click", () => {
+  main.dataset.theme = main.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("icra-theme", main.dataset.theme); } catch {}
+});</script></body></html>
