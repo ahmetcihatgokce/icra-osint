@@ -24,7 +24,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: icra-preview
-          path: dist/icra-osint.html
+          path: |
+            dist/*.html
+            dist/rehber/
   publish:
     needs: build
     runs-on: ubuntu-latest
@@ -46,7 +48,10 @@ jobs:
             git switch --orphan preview
           fi
           cp /tmp/icra-preview/icra-osint.html index.html
-          git add index.html
+          cp /tmp/icra-preview/takip-acilisi.html /tmp/icra-preview/sure-ve-merci.html .
+          mkdir -p rehber
+          cp /tmp/icra-preview/rehber/* rehber/
+          git add index.html takip-acilisi.html sure-ve-merci.html rehber
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Build from ${GITHUB_SHA}"
             git push origin HEAD:preview

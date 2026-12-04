@@ -411,3 +411,78 @@ aside {
   }
 }
 .journey .columns{margin-top:20px}.stages{display:flex;align-items:stretch;flex-direction:column;gap:4px}.stages button{color:var(--ink);text-align:left;background:none;border:0}.stages button[aria-current=step]{background:#b49b5530;font-weight:bold}.journey li{margin-bottom:12px}.journey ol,.journey ul{padding-left:22px}.journey .card{overflow-wrap:anywhere}@media(max-width:700px){.stages{max-height:none;display:grid;grid-template-columns:1fr 1fr}.stages button{padding:6px;font-size:13px}}
+
+.guide-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:20px 0; }
+.guide-links a, .tool-matches { padding:16px 20px; border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:6px; background:var(--panel); }
+.guide-links a { text-decoration:none; }
+.guide-links a:hover strong, .guide-links a:focus-visible strong { text-decoration:underline; }
+.guide-links strong { display:block; font: bold 20px/1.3 Georgia,serif; }
+.guide-links a > span { display:block; margin-top:5px; color:var(--muted); font-size:15px; }
+.tool-matches { margin-bottom:18px; }
+.tool-matches h2 { margin:0 0 8px; font-size:24px; }
+.tool-matches ul, .document-links { list-style:none; padding:0; margin:0; }
+.tool-matches ul { display:flex; flex-wrap:wrap; gap:8px; }
+.field-guide a:focus-visible, .field-guide summary:focus-visible, .guide [tabindex="-1"]:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+.field-guide .brand { color:#fff9e8; text-decoration:none; }
+.field-guide header nav { flex-wrap:wrap; }
+.field-guide header nav a { color:#f7f3e8; text-decoration:none; padding:5px 8px; }
+.field-guide header nav a:hover, .field-guide header nav [aria-current="page"] { text-decoration:underline; text-decoration-color:#d2ae70; text-underline-offset:6px; }
+.reading-wrap { max-width:1040px; margin:auto; padding:30px max(20px,4vw) 50px; }
+.reader-intro { padding:clamp(24px,4vw,50px) 0 30px; border-bottom:3px solid var(--gold); }
+.reader-intro h1 { margin:.12em 0 .2em; font-size:clamp(38px,5.3vw,70px); }
+.reader-intro p:not(.eyebrow) { max-width:72ch; margin:10px 0 18px; font-size:clamp(16px,2vw,20px); }
+.eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.11em; font-weight:700; font-size:.8rem; }
+.skip, .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.skip:focus { z-index:1; width:auto; height:auto; clip-path:none; padding:10px; background:var(--panel); }
+.section-links { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:8px 18px; padding:15px 0; }
+.section-links a, .text-action, .document-links li > a { font-weight:600; text-underline-offset:3px; }
+.reader-intro .text-action { display:inline-block; margin:10px 4px; }
+.reader-section { margin:32px 0; padding:0; scroll-margin-top:18px; }
+.reader-section h2 { font-size:clamp(27px,3.1vw,37px); }
+.reader-section p { margin:8px 0 12px; }
+.routes details, .document-links li { padding:13px 0; border-bottom:1px solid var(--line); }
+.routes summary { font-weight:700; cursor:pointer; }
+.routes details[open] { border-left:3px solid var(--gold); padding-left:15px; }
+.illustrated { display:grid; grid-template-columns:minmax(0, .87fr) minmax(0,1.13fr); align-items:start; gap:clamp(18px,4vw,38px); }
+.illustrated figure { margin:12px 0; max-width:520px; }
+.illustrated img { display:block; width:100%; height:auto; border-radius:5px; border:1px solid var(--line); }
+.illustrated figcaption, .document-links span { display:block; margin-top:5px; color:var(--muted); font-size:.9rem; }
+.illustrated ul { padding-left:1.3em; }
+.reader-note { padding:15px 20px; border-left:4px solid var(--gold); background:var(--panel); }
+.reader-note p:last-child { margin-bottom:0; }
+.filing-steps { padding:0 0 0 2rem; }
+.filing-steps li { padding:4px 0 8px .4rem; border-bottom:1px solid var(--line); }
+.filing-steps li::marker { font-weight:bold; color:var(--gold); }
+.filing-steps h3 { margin:8px 0 4px; }
+.periods table { width:100%; border-collapse:collapse; font-size:.94rem; background:var(--panel); }
+.periods th, .periods td { padding:14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.periods thead { background:#19364a; color:white; }
+.periods tbody th { width:31%; font-weight:normal; }
+.periods th span { display:block; margin-top:8px; color:var(--muted); }
+.periods th span b { display:block; color:var(--ink); font-weight:normal; font-size:.8rem; }
+.periods td.period-length { width:16%; color:var(--gold); }
+.periods td p { margin:6px 0; }
+.reader-footer { display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; padding:20px max(5vw,20px); background:#102a3d; color:#f7f3e8; }
+@media(max-width:700px) {
+  .guide-links, .illustrated { grid-template-columns:1fr; }
+  .reading-wrap { padding:16px 18px 30px; }
+  .field-guide header nav { justify-content:flex-start; gap:3px; font-size:14px; }
+  .illustrated { gap:0; }
+  .section-links { gap:8px 14px; }
+  .periods table, .periods tbody, .periods tr, .periods tbody th, .periods td { display:block; width:100%; }
+  .periods thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .periods tr { padding:12px 14px; border:1px solid var(--line); margin-bottom:10px; }
+  .periods tbody th, .periods td, .periods td.period-length { border:0; width:auto; padding:4px 0; }
+  .periods .period-length::before { content:"Süre · "; }
+  .periods th span b { display:inline; margin-right:3px; }
+}
+@media print {
+  .field-guide { --ink:black; --muted:#222; --panel:white; --gold:#333; background:white; color:black; }
+  .field-guide .reading-wrap { max-width:none; padding:0; }
+  .field-guide nav, .reader-footer, .field-guide .primary, .field-guide .text-action { display:none; }
+  .field-guide .reader-intro { padding:0; }
+  .field-guide h2, .field-guide h3 { break-after:avoid; }
+  .field-guide img { max-height:7cm; width:auto; max-width:100%; }
+  .field-guide figure, .periods tr { break-inside:avoid; }
+  .periods thead { display:table-header-group; color:black; background:white; }
+}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { homeGuideBase, opening, timing } from "./rehber-adresleri";
 
 const iik = "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.2004.pdf";
 const tk = "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.7201.pdf";
@@ -93,7 +94,7 @@ const stages = [
   }
 ],
     risk: "İade edilmiş tebligattan veya UETS gönderim tarihinden hareketle takibi kesinleşmiş kabul etmek erken haciz talebine yol açabilir.",
-    refs: [["İİK m.19, 62, 66–68, 168–170", iik], ["Tebligat Kanunu m.7/a, 21, 32", tk], ["PTT · elektronik tebligat", "https://www.ptt.gov.tr/e-tebligat-sss"], ["PTT – Tebligat ve gönderi durum sorgulama","https://www.ptt.gov.tr/"]]
+    refs: [["İİK m.19, 62, 66–68, 168–170", iik], ["Tebligat Kanunu m.7/a, 21, 32", tk], ["PTT · elektronik tebligat", "https://www.ptt.gov.tr/e-tebligat-sss"], ["PTT – Tebligat ve gönderi durum sorgulama","https://www.turkiye.gov.tr/ptt-gonderi-takip"]]
   },
   {
     title: "Tahsil yöntemleri ve haciz",
@@ -205,5 +206,9 @@ export default function Guide() {
   const [index, select] = useState(0);
   const stage = stages[index];
   return <article className="journey"><div className="hero"><div><small>YENİ AVUKATLAR İÇİN</small><h1>İcra takibi rehberi<span>.</span></h1><p>İlk takip talebinden tahsilata ve dosyanın kapanışına kadar uygulama adımları.</p></div></div>
+    <div className="guide-links" aria-label="Uygulama rehberleri">
+      <a href={homeGuideBase + "/" + opening}><strong>İcra takibi nasıl açılır? <span aria-hidden="true">↗</span></strong><span>Takip yolunu karşılaştırın, örnek bir para ilamını UYAP açılışından tebliğe kadar izleyin.</span></a>
+      <a href={homeGuideBase + "/" + timing}><strong>Süre ve başvuru mercii <span aria-hidden="true">↗</span></strong><span>İşlemi bulun, süreyi başlatan kaydı ve başvurulacak yeri kontrol edin.</span></a>
+    </div>
     <div className="columns"><nav aria-label="Takip aşamaları" className="tree stages">{stages.map((s,i)=><button key={s.title} aria-current={i===index?"step":undefined} onClick={()=>select(i)}>{i+1}. {s.title}</button>)}</nav><section className="card" aria-live="polite"><small>AŞAMA {index+1} / {stages.length}</small><h2>{stage.title}</h2><h3>{stage.question}</h3><ol>{stage.steps.map(s=><li key={s}>{s}</li>)}</ol><h3>Sık karşılaşılan risk</h3><p>{stage.risk}</p><h3>Uygulamada karşılaşılan sorular</h3>{stage.notes.map(note=><details key={note.title}><summary>{note.title}</summary><p>{note.body}</p><p><a target="_blank" rel="noreferrer" href={note.official}>Resmî kaynak · İİK m.{note.article}</a> · <a target="_blank" rel="noreferrer" href={note.reading}>İlgili yazı · Av. Baran Doğan</a></p></details>)}<h3>Resmî dayanaklar</h3><ul>{stage.refs.map(([name,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{name} ↗</a></li>)}</ul>{index+1<stages.length&&<button className="primary" onClick={()=>select(index+1)}>Sonraki aşama →</button>}</section></div></article>
 }

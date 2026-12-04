@@ -3,7 +3,7 @@ const catalog = JSON.parse(
   readFileSync(new URL("../app/catalog.json", import.meta.url)),
 );
 await Promise.all(
-  catalog.map(async (r) => {
+  catalog.flatMap(r => r.alternativeUrl ? [r, { name: r.name + " (alternatif)", url: r.alternativeUrl }] : [r]).map(async (r) => {
     try {
       const response = await fetch(r.url, {
         signal: AbortSignal.timeout(15000),

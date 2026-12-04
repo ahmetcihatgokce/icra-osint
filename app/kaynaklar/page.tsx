@@ -22,6 +22,7 @@ export default function Directory() {
             <a href={r.url} rel="noreferrer">
               {r.name} ↗
             </a>
+            {r.alternativeUrl && <p><a href={r.alternativeUrl}>TOBB Gazete Portalı (alternatif giriş) ↗</a></p>}
           </section>
         ))}
       </div>

@@ -4,8 +4,9 @@
     "person": "Tüzel kişi",
     "group": "Sicil ve tescil",
     "name": "Türkiye Ticaret Sicili Gazetesi",
-    "url": "https://ticaretsicil.gov.tr/",
-    "access": ["Ücretsiz", "Üyelik"],
+    "url": "https://www.turkiye.gov.tr/tobb-turkiye-ticaret-sicili-gazetesi-4864",
+    "alternativeUrl": "https://www.ticaretsicil.gov.tr/",
+    "access": ["Ücretsiz", "Üyelik", "Ücretli"],
     "purpose": "Kuruluş, sermaye, unvan, temsil ve tasfiye ilanlarını tarih sırasıyla inceleyin.",
     "limit": "TTSG hesabı veya e-Devlet ile giriş yapılır. Onaylı suret ayrıca ücretlidir. Sicil müdürlüğü ve numarasını eşleştirin."
   },
@@ -209,11 +210,11 @@
     "person": "Genel kaynaklar",
     "group": "Tebligat ve süreler",
     "name": "PTT – Tebligat ve gönderi durum sorgulama",
-    "url": "https://www.ptt.gov.tr/",
+    "url": "https://www.turkiye.gov.tr/ptt-gonderi-takip",
     "access": [
       "Ücretsiz"
     ],
-    "purpose": "Gönderi Takibi bölümünde 13 haneli barkodla fiziki tebligatın dağıtım, teslim, iade ve mazbatanın mercie dönüş durumunu kontrol edin. Dosyadaki barkodla eşleştirin.",
+    "purpose": "e-Devlet’te PTT Kayıtlı Gönderi Takibi hizmetine dosyadaki barkodu girerek fiziki tebligatın dağıtım, teslim, iade ve mazbatanın mercie dönüş durumunu kontrol edin. Dosyadaki barkodla eşleştirin.",
     "limit": "Takip ekranı tek başına usulüne uygun tebliği veya kesin süre başlangıcını kanıtlamaz. Tebliğ mazbatasını ve UYAP dosyasını inceleyin. Elektronik tebligat için UETS delil kayıtları ayrı değerlendirilir."
   },
   {

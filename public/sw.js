@@ -18,7 +18,8 @@ self.addEventListener("fetch", (event) => {
   )
     return;
   if (
-    url.pathname !== "/" &&
+    !["/", "/takip-acilisi", "/sure-ve-merci"].includes(url.pathname) &&
+    !url.pathname.startsWith("/rehber/") &&
     !url.pathname.startsWith("/_next/static/") &&
     !["/icon.svg", "/manifest.webmanifest"].includes(
       url.pathname,
