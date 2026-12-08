@@ -512,6 +512,11 @@ aside {
 .directory-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:20px; }
 .directory-list .card { padding:clamp(16px,2vw,26px); }
 .directory-list h2 { font-size:26px; }
+.company-collection { scroll-margin-top:20px; }
+.company-collection .reader-section { scroll-margin-top:20px; }
+.company-collection .directory-list h3 { margin-top:0; }
+.petition textarea { display:block; width:100%; resize:vertical; font:inherit; line-height:1.65; color:inherit; padding:clamp(12px,3vw,20px); background:var(--panel); border:1px solid var(--line); border-radius:6px; }
+.petition textarea:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
 .tool-matches a { display:inline-block; padding:7px 12px; border:1px solid var(--line); border-radius:5px; text-decoration:none; }
 .tool-matches a:hover { text-decoration:underline; }
 .site-footer { background:#102a3d; color:#f7f3e8; }

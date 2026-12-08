@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import catalog from "./catalog.json";
 import Guide from "./guide";
-import { atlas, canonicalBase, home, mountedBase, research, type WorkspaceTab } from "./rehber-adresleri";
+import { atlas, canonicalBase, companyCollectionHref, home, mountedBase, research, type WorkspaceTab } from "./rehber-adresleri";
 import { GuideLayout, PageIntro } from "./rehber-yerlesimi";
 import { toolSections } from "./arac-dizini";
 
@@ -65,9 +65,11 @@ export default function Home() {
         words.every((word) => norm([tool.name, tool.keywords, ...tool.access, "Tüzel kişi"].join(" ")).includes(word)))
     : [];
   const current = rows.find((r) => r.id === selected) || rows[0];
+  const base = process.env.NEXT_PUBLIC_PORTABLE === "1"
+    ? (typeof window !== "undefined" && window.location.protocol === "file:" ? canonicalBase : mountedBase)
+    : "";
   return (
-    <GuideLayout base={process.env.NEXT_PUBLIC_PORTABLE === "1"
-      ? (typeof window !== "undefined" && window.location.protocol === "file:" ? canonicalBase : mountedBase) : ""} page={tab} workspace>
+    <GuideLayout base={base} page={tab} workspace>
         <div hidden={tab !== atlas}>
           <PageIntro section="Kaynak ve araştırma" title="Kaynak atlası">
             İcra ve alacak araştırmalarında doğru sicile, ilana ve belgeye ulaşın.
@@ -197,9 +199,9 @@ export default function Home() {
           </div>}
         </div>
         <div hidden={tab !== home}>
-          <Guide />
+          <Guide base={base} />
         </div>
-        <div hidden={tab !== research}><ResearchLab /></div>
+        <div hidden={tab !== research}><ResearchLab base={base} /></div>
     </GuideLayout>
   );
 }
@@ -243,7 +245,7 @@ const localToolIndex = researchTools.map((tool, index) => ({
   keywords: "yerel araç " + tool.desc + " " + tool.run, access: ["Ücretsiz"],
 }));
 
-function ResearchLab() {
+function ResearchLab({ base }: { base: string }) {
   const [company,setCompany] = useState("");
   const [engine,setEngine] = useState("Google");
   const [status,setStatus] = useState("");
@@ -275,7 +277,9 @@ function ResearchLab() {
     <section><h2 id="prompt" tabIndex={-1}>OSINT prompt kütüphanesi</h2><p>Web erişimli ChatGPT, Gemini ve Claude gibi araçlara kopyalanabilen örnekler. Gerçek dosya belgelerini veya mesleki sırları üçüncü taraf yapay zekâya yüklemeyin; yalnızca açık kurumsal kaynaklarla çalışın.</p>
       {researchPrompts.map(([title,prompt])=><details key={title}><summary><strong>{title}</strong></summary><p style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{prompt+common}</p><button onClick={()=>copy(prompt+common)}>Promptu kopyala</button></details>)}
     </section>
-    <section><h2 id="ticari-iliski" tabIndex={-1}>Ticari ilişki araştırması</h2><ol><li>Şirketin resmi sicil kimliğini, ülkesini ve unvanını doğrulayın.</li><li>Mevcut Kaynak atlasındaki KAP, EKAP, TTSG ve ETBİS kayıtlarını kurumsal referans, fuar, bayi, faaliyet raporu ve proje duyurularıyla karşılaştırın.</li><li>Her bulgu için taraflar, ilişki türü, yayın tarihi, URL, belge sayfası ve bağımsız doğrulama bilgisi kaydedin.</li><li>İlişkinin devam ettiğini, ödeme yönünü veya bakiye bulunduğunu belgesiz kabul etmeyin. Eski ilişki ve aynı sektör kanıt değildir.</li></ol>
+    <section><h2 id="ticari-iliski" tabIndex={-1}>Ticari ilişki araştırması</h2>
+      <p><a href={companyCollectionHref(base)}>Fatura ve son tarih araştırması, GİB müzekkeresi ve 89/1 örnek talebi →</a></p>
+      <ol><li>Şirketin resmi sicil kimliğini, ülkesini ve unvanını doğrulayın.</li><li>Mevcut Kaynak atlasındaki KAP, EKAP, TTSG ve ETBİS kayıtlarını kurumsal referans, fuar, bayi, faaliyet raporu ve proje duyurularıyla karşılaştırın.</li><li>Her bulgu için taraflar, ilişki türü, yayın tarihi, URL, belge sayfası ve bağımsız doğrulama bilgisi kaydedin.</li><li>İlişkinin devam ettiğini, ödeme yönünü veya bakiye bulunduğunu belgesiz kabul etmeyin. Eski ilişki ve aynı sektör kanıt değildir.</li></ol>
       <h3>İİK 89/1 araştırma kontrolü</h3><p>Takibin haciz şartları, doğru muhatap ve hukuki dayanak dosyada yetkili hukukçu tarafından değerlendirilir. Açık kaynak sözleşme veya ihale ilanı, üçüncü kişide mevcut bir alacağın varlığını kendiliğinden ispatlamaz. Kişisel veriler için amaçla sınırlılık, gereklilik ve meslek sırrı gözetilir. Gerçek kişi, maaş, SGK, banka, araç ve tapu araştırmaları yalnızca yetkili resmi kanallardan yapılmalıdır. Bu bölüm otomatik ihbarname göndermez.</p><p>{link("KVKK 2021/909","https://www.kvkk.gov.tr/Icerik/7141/2021-909")} · {link("KVKK 2021/511-512-513","https://www.kvkk.gov.tr/Icerik/7022/2021-511-512-513")} · İİK m.78 ve 89 için mevcut Takip rehberine bakın.</p>
     </section>
     <section><h2 id="linkedin" tabIndex={-1}>LinkedIn — kurumsal kaynak incelemesi</h2><p>{link("LinkedIn","https://www.linkedin.com/")} üzerinde şirket sayfasını ve kuruluşun kendi yayımladığı proje, ürün, iş ortaklığı, fuar ve basın duyurularını inceleyin. Kurumsal internet sitesi bağlantısı ile doğru şirketi teyit edin; gönderinin tarihini ve karşı tarafın kurumsal açıklamasını karşılaştırın. Bazı içerikler üyelik gerektirebilir. Kişisel profiller, çalışan listeleri ve kişisel iletişim bilgileri bu yöntemin kapsamı dışındadır. {link("LinkedIn sayfaları yardım merkezi","https://www.linkedin.com/help/linkedin/answer/a550270")}</p><p>Yukarıdaki komut üreticisinde LinkedIn kurumsal sayfaları sorgusu bulunur. Arama sonucu veya bir paylaşım tek başına güncel alacak ispatı değildir.</p></section>

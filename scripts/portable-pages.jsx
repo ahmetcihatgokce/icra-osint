@@ -25,7 +25,7 @@ try {
 } catch { document.getElementById("uyumluluk").hidden = false; }`;
 
 const landing = <div id="app"><GuideLayout base={mountedBase} page={home} workspace>
-  <Guide />
+  <Guide base={mountedBase} />
   <noscript>Atlas araması için JavaScript gerekir. <a href={mountedBase + "/" + directory}>Kaynak listesini aç</a>.</noscript>
   <p hidden id="uyumluluk">Atlas araması için güncel bir tarayıcı kullanın. <a href={mountedBase + "/" + directory}>Kaynak listesi</a></p>
 </GuideLayout></div>;

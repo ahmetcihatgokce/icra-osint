@@ -7,3 +7,4 @@ Türkiye’de yeni avukatlar için icra takibi, tahsil ve kapanış rehberi.
 - Aranabilir atlas: https://acgokce.vercel.app/icra-osint#kaynak-atlasi
 - Araştırma araçları: https://acgokce.vercel.app/icra-osint#arastirma-araclari
 - Kaynak listesi: https://acgokce.vercel.app/icra-osint/kaynaklar
+- Şirket faturaları, GİB müzekkeresi ve üçüncü kişi alacak haczi: https://acgokce.vercel.app/icra-osint/kaynaklar#sirket-tahsilat

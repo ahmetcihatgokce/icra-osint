@@ -2,7 +2,7 @@
 export const toolSections = [
   { id: "sorgu", name: "Google ve Bing arama komutları", keywords: "dork üreticisi operatör kurumsal belge arama", access: ["Ücretsiz"] },
   { id: "prompt", name: "OSINT prompt kütüphanesi", keywords: "yapay zeka istem ChatGPT Gemini Claude belge doğrulama yabancı şirket", access: ["Ücretsiz"] },
-  { id: "ticari-iliski", name: "Ticari ilişki ve İİK 89/1 incelemesi", keywords: "ihbarname alacak haczi tedarikçi ticari ilişki kanıt", access: ["Ücretsiz"] },
+  { id: "ticari-iliski", name: "Ticari ilişki ve İİK 89/1 incelemesi", keywords: "ihbarname alacak haczi tedarikçi ticari ilişki fatura son tarih GİB e-fatura müzekkere", access: ["Ücretsiz"] },
   { id: "linkedin", name: "LinkedIn şirket sayfaları", keywords: "kurumsal duyuru profesyonel ağ", access: ["Ücretsiz", "Üyelik"] },
   { id: "harita", name: "Kurumsal adres ve harita kaynakları", keywords: "Google Haritalar Bing Maps Yandex Apple Maps OpenStreetMap OSM işyeri faaliyet yeri adres doğrulama", access: ["Ücretsiz"] },
   { id: "keos", name: "KEOS, CBS ve belediye kent rehberleri", keywords: "Sakarya haritalar belediye imar coğrafi bilgi sistemi", access: ["Ücretsiz"] },

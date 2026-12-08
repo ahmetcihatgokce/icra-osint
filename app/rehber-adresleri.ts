@@ -4,6 +4,7 @@ export const research = "arastirma-araclari";
 export const opening = "takip-acilisi";
 export const timing = "sure-ve-merci";
 export const directory = "kaynaklar";
+export const companyCollection = "sirket-tahsilat";
 export const personalHome = "https://acgokce.vercel.app/";
 export const canonicalBase = personalHome + "icra-osint";
 export const mountedBase = "/icra-osint";
@@ -30,6 +31,10 @@ export function guideHref(base: string, page: GuidePage, inWorkspace = false) {
   return base + "/" + page;
 }
 
+export function companyCollectionHref(base: string) {
+  return guideHref(base, directory) + "#" + companyCollection;
+}
+
 export const guideMetadata = {
   [home]: {
     title: "İcraOSINT | İcra takibi rehberi",
@@ -44,7 +49,7 @@ export const guideMetadata = {
     description: "İtiraz, şikâyet, haciz, satış ve üçüncü kişi ihbarnamelerinde süreyi başlatan olay, başvuru yeri ve kanun maddesi.",
   },
   [directory]: {
-    title: "Türkiye araştırma kaynakları | İcraOSINT",
-    description: "İcra ve alacak araştırması için kurumlar, kayıt türleri, erişim şartları ve resmî başvuru adresleri.",
+    title: "Şirket, fatura ve tahsilat araştırması | İcraOSINT",
+    description: "GİB e-belge sorgularının sınırları, son fatura tarihi, İİK 367 müzekkere örneği, 89/1–2–3 süreleri ve ticari alacak araştırma kaynakları.",
   },
 };

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { companyCollectionHref } from "./rehber-adresleri";
 import { PageIntro } from "./rehber-yerlesimi";
 
 const iik = "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.2004.pdf";
@@ -202,10 +203,10 @@ const stages = [
   }
 ];
 
-export default function Guide() {
+export default function Guide({ base }: { base: string }) {
   const [index, select] = useState(0);
   const stage = stages[index];
   return <article className="journey">
     <PageIntro section="Yeni avukatlar için" title="İcra takibi rehberi">İlk takip talebinden tahsilata ve dosyanın kapanışına kadar uygulama adımları.</PageIntro>
-    <div className="columns"><nav aria-label="Takip aşamaları" className="tree stages">{stages.map((s,i)=><button key={s.title} aria-current={i===index?"step":undefined} onClick={()=>select(i)}>{i+1}. {s.title}</button>)}</nav><section className="card" aria-live="polite"><small>AŞAMA {index+1} / {stages.length}</small><h2>{stage.title}</h2><h3>{stage.question}</h3><ol>{stage.steps.map(s=><li key={s}>{s}</li>)}</ol><h3>Sık karşılaşılan risk</h3><p>{stage.risk}</p><h3>Uygulamada karşılaşılan sorular</h3>{stage.notes.map(note=><details key={note.title}><summary>{note.title}</summary><p>{note.body}</p><p><a target="_blank" rel="noreferrer" href={note.official}>Resmî kaynak · İİK m.{note.article}</a> · <a target="_blank" rel="noreferrer" href={note.reading}>İlgili yazı · Av. Baran Doğan</a></p></details>)}<h3>Resmî dayanaklar</h3><ul>{stage.refs.map(([name,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{name} ↗</a></li>)}</ul>{index+1<stages.length&&<button className="primary" onClick={()=>select(index+1)}>Sonraki aşama →</button>}</section></div></article>
+    <div className="columns"><nav aria-label="Takip aşamaları" className="tree stages">{stages.map((s,i)=><button key={s.title} aria-current={i===index?"step":undefined} onClick={()=>select(i)}>{i+1}. {s.title}</button>)}</nav><section className="card" aria-live="polite"><small>AŞAMA {index+1} / {stages.length}</small><h2>{stage.title}</h2><h3>{stage.question}</h3><ol>{stage.steps.map(s=><li key={s}>{s}</li>)}</ol>{stage.title === "Tahsil yöntemleri ve haciz" && <p><a href={companyCollectionHref(base)}>Şirket faturaları, GİB müzekkeresi ve 89/1 tahsilat rehberi →</a></p>}<h3>Sık karşılaşılan risk</h3><p>{stage.risk}</p><h3>Uygulamada karşılaşılan sorular</h3>{stage.notes.map(note=><details key={note.title}><summary>{note.title}</summary><p>{note.body}</p><p><a target="_blank" rel="noreferrer" href={note.official}>Resmî kaynak · İİK m.{note.article}</a> · <a target="_blank" rel="noreferrer" href={note.reading}>İlgili yazı · Av. Baran Doğan</a></p></details>)}<h3>Resmî dayanaklar</h3><ul>{stage.refs.map(([name,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{name} ↗</a></li>)}</ul>{index+1<stages.length&&<button className="primary" onClick={()=>select(index+1)}>Sonraki aşama →</button>}</section></div></article>
 }
