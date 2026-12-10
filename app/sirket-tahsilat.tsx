@@ -4,6 +4,9 @@ import { companyCollection, guideHref, timing } from "./rehber-adresleri";
 const iik = "https://mevzuat.adalet.gov.tr/mevzuat/102993";
 const vuk = "https://gib.gov.tr/mevzuat/kanun/434/madde/7049";
 const baBs = "https://www.resmigazete.gov.tr/eskiler/2024/09/20240925-3.htm";
+const gib2004 = "https://gib.gov.tr/mevzuat/kanun/434/icgenelge/413";
+const gib2007 = "https://gib.gov.tr/mevzuat/kanun/442/icgenelge/593";
+const case89 = "https://karararama.yargitay.gov.tr/kararlar/8595d037-6de6-4164-920a-2fb8752832f8";
 const gibRequests = [
   ["e-Fatura kayıtlı kullanıcılar", "https://ebelge.gib.gov.tr/efaturakayitlikullanicilar.html", "Sisteme kayıt durumunu gösterir; satış yapıldığını veya son fatura tarihini göstermez."],
   ["e-Arşiv kayıtlı kullanıcılar", "https://ebelge.gib.gov.tr/earsivkayitlikullanicilar.html", "Uygulama kaydını gösterir; şirketin bütün faturalarının listesi değildir."],
@@ -21,9 +24,9 @@ KONU: Haczi mümkün ticari alacakların tespiti için sınırlı bilgi talebi.
 
 Dosyamızda [takibin aşaması ve haciz isteme koşulları] kapsamında, borçlunun üçüncü kişilerdeki hak ve alacaklarının araştırılması gerekmektedir. [Somut ticari faaliyet bulgusu ve ekin açıklaması] talebimizin dosyayla bağlantısını oluşturmaktadır.
 
-İİK m.78, 89 ve 367 ile VUK m.5 birlikte değerlendirilerek Gelir İdaresi Başkanlığına / ilgili vergi dairesine müzekkere yazılmasını; borçlunun güncel mükellefiyet durumunun, [başlangıç–bitiş tarihleri] arasındaki son altı aylık dönemde satış faturası düzenleyip düzenlemediğinin ve mevcut kayıtlara göre son satış faturası tarihinin bildirilmesinin istenmesini talep ederiz.
+İİK m.78, 89 ve 367, VUK m.5, 2004/1 sıra no.lu Vergi Usul Kanunu İç Genelgesi ve 2007/1 seri no.lu Tahsilat İç Genelgesi birlikte değerlendirilerek Gelir İdaresi Başkanlığına / ilgili vergi dairesine müzekkere yazılmasını talep ederiz. Öncelikle borçlunun güncel mükellefiyet durumunun; ayrıca görev alanına giren, mevcut kayıtlardan temin edilebilen ve hukuken paylaşılabilir ölçüde [başlangıç–bitiş tarihleri] arasındaki son altı aylık dönemde satış faturası düzenleyip düzenlemediğinin ve düzenlenen son satış faturasının tarihinin bildirilmesini talep ederiz.
 
-Yalnız hukuken paylaşılabilir ve dosya alacağıyla ölçülü olduğu değerlendirilen kapsamda, borçlunun haczedilebilir alacaklarının tespitine elverişli bilgilerin doğrudan müdürlüğünüze iletilmesini; paylaşım mümkün değilse bunun hukuki gerekçesinin ve verilebilecek daha dar kapsamlı bilginin bildirilmesinin istenmesini arz ederiz. Bütün müşteri listesinin, fatura içeriklerinin veya ilgisiz kişisel verilerin topluca aktarılmasını talep etmiyoruz.
+Yalnız hukuken paylaşılabilir ve dosya alacağıyla ölçülü olduğu değerlendirilen kapsamda, borçlunun haczedilebilir alacaklarının tespitine elverişli bilgilerin doğrudan müdürlüğünüze iletilmesini; bilgi kayıtlarında mevcut değilse, görev alanı dışındaysa veya hukuki sebeple paylaşılamıyorsa gerekçesinin ve verilebilecek daha dar kapsamlı bilginin bildirilmesinin istenmesini arz ederiz. Bütün müşteri listesinin, fatura içeriklerinin veya ilgisiz kişisel verilerin topluca aktarılmasını talep etmiyoruz.
 
 EKLER: [Somut bulgular, tarihleri ve hukuka uygun edinim kaynakları]
 [Tarih / İmza]`;
@@ -52,7 +55,7 @@ function Template({ id, title, text }: { id: string; title: string; text: string
 
 export function CompanyCollection({ base = "" }: { base?: string }) {
   return <article className="company-collection" id={companyCollection}>
-    <section className="reader-section"><small>ŞİRKET ARAŞTIRMASI VE TAHSİLAT · 7 ARALIK 2026</small>
+    <section className="reader-section"><small>ŞİRKET ARAŞTIRMASI VE TAHSİLAT · 10 ARALIK 2026</small>
       <h2>Borçlu şirketin faturalarından ticari alacak araştırmasına</h2>
       <p>Şirketin faaliyet göstermesi, fatura düzenlemesi ve tahsil edilmemiş alacağı bulunması üç ayrı sorudur. Önce şirket kimliğini ve ticari ilişkiyi doğrulayın; haciz talebini güncel dosya bakiyesi ve hukuka uygun belgelerle sınırlandırın.</p>
       <nav className="section-links" aria-label="Şirket tahsilat rehberi"><a href="#fatura">Fatura ve son tarih</a><a href="#muzekkere">GİB müzekkeresi</a><a href="#mahallinde">Haciz mahalli</a><a href="#ihbarname">89/1–2–3</a><a href="#alternatifler">Alternatif alacaklar</a><a href="#ornek-talepler">Örnek talepler</a></nav>
@@ -66,8 +69,16 @@ export function CompanyCollection({ base = "" }: { base?: string }) {
     </section>
     <section className="reader-section" id="muzekkere"><h2>İcra müdürlüğünden sınırlı GİB müzekkeresi</h2>
       <p>İİK m.367, icra ve iflas dairelerinin borçlunun mevcuduna ilişkin bilgi istemesini düzenler. VUK m.5 ise vergi mahremiyetini korur; kanuni şartları taşıyan kurumlar arası bilgi paylaşımında da gizlilik yükümlülüğü sürer. Bu iki hüküm, alacaklıya bütün fatura ve müşteri kayıtlarını doğrudan alma yetkisi vermez.</p>
+      <div className="reader-note" id="gib-ic-genelgeler">
+        <h3>GİB’in doğrulanmış iki iç genelgesi</h3>
+        <ul>
+          <li><a href={gib2004}>VUK İç Genelgesi, sıra no. 2004/1 (sayı: B.07.0.GEL.0.28/2803-5-819/27904) ↗</a><p>Metin, Adalet Bakanlığının 23.02.2004 tarihli ve 04539 sayılı yazısına atıf yapar. Vergi levhasındaki bilgiler, ikametgâh adresi ve mükellefiyet durumunun icra müdürlüklerine bildirilebileceğini açıklar. Bunun için bilginin mükellef dosyasından özel inceleme veya araştırma gerektirmeden temin edilebilmesi ve vergi mahremiyetine aykırılık bulunmaması gerekir.</p></li>
+          <li><a href={gib2007}>Tahsilat İç Genelgesi, seri no. 2007/1 (sayı: B.07.1.GİB.0.06.37/3776-12) ↗</a><p>İcra müdürlükleri ve mahkemelerin malvarlığı araştırmasına ilişkin bilgi taleplerinin, vergi dairesinin göreviyle ilgili olması ve istenen bilginin kendi kayıtlarında bulunması hâlinde karşılanmasını öngörür. Dairenin görev alanı dışındaki veya kayıtlarında bulunmayan bilgiler için gerekçeli cevap verilmesini ister. Başka kurumlar nezdinde araştırma yapma yükümlülüğü getirmez.</p></li>
+        </ul>
+        <p>Bu geçmiş tarihli idari açıklamalar, VUK m.5’in yürürlükteki hükümleriyle birlikte değerlendirilmelidir. Örneğin 27.03.2018’de eklenen kurumlar arası bilgi paylaşımı hükmünde, bilginin ilgili kurumun kendi kanunu uyarınca mükelleften isteyebileceği nitelikte olması, kurumun göreviyle doğrudan bağlantısı, görev için zorunluluğu ve sürekliliği aranır. İç genelgelerin hiçbirinde borçlu şirketin son e-Fatura veya e-Arşiv satış faturası tarihinin icra müdürlüğüne verileceğine ilişkin özel bir hüküm bulunmamaktadır.</p>
+      </div>
       <p>Somut dosyadaki ihtiyacı açıklayarak önce mükellefiyet durumunu, son altı ayda satış faturası düzenlenip düzenlenmediğini ve son tarihi talep edin. Alacak tespitine elverişli ek bilgiyi yalnız hukuken paylaşılabilir, gerekli ve ölçülü kapsamda isteyin. Altı ay kanuni bir sınır değil, gerekçelendirilmesi gereken örnek araştırma dönemidir.</p>
-      <p><strong>Kabul veya cevap garantisi yoktur.</strong> Talebin kapsamını müdürlük ve muhatap kurum değerlendirir. VUK m.5’in otomatik olarak bertaraf edildiği varsayılmamalıdır. Doğrudan bu kapsamda GİB’den son fatura tarihinin verilmesini zorunlu kılan bir emsal bu rehber için doğrulanmamıştır.</p>
+      <p><strong>Son fatura tarihine ilişkin kabul garantisi yoktur.</strong> 10 Aralık 2026 itibarıyla taranan kamuya açık resmî kaynaklarda GİB’in son satış faturası tarihini doğrudan icra müdürlüğüne bildirdiğini gösteren bir müzekkere cevabı veya bu bilgiyi vermeye zorlayan yargı kararı doğrulanamamıştır. Aşağıdaki <a href="#vergi-yazisi-karari">89/4 kararı</a> vergi dairesi yazısının mahkeme dosyasında delil olarak kullanılmasına ilişkin bir örnektir.</p>
       <p><a href={iik}>İİK m.78, 89 ve 367 ↗</a> · <a href={vuk}>GİB · VUK m.5 ↗</a></p>
     </section>
     <section className="reader-section" id="mahallinde"><h2>Haciz mahallinde kayıt ve belge incelemesi</h2>
@@ -81,6 +92,12 @@ export function CompanyCollection({ base = "" }: { base?: string }) {
       <div className="collection-deadlines">{deadlines.filter(d => d.group === "Üçüncü kişiye haciz ihbarnamesi").map(d => <div className="reader-note" key={d.id}><h3>{d.action}: {d.length}</h3><p><strong>Başlangıç:</strong> {d.trigger}. <strong>Başvuru:</strong> {d.authority}</p><p>{d.note}</p></div>)}</div>
       <p>15 günlük dava süresi ile 20 günlük belgeleme süresi aynı üçüncü bildirimin tebliğinden başlar. Gün hesabı, tatil ve elektronik tebligat için <a href={guideHref(base, timing)}>süre ve merci rehberini</a> kullanın.</p>
       <h3>Gerçeğe aykırı itiraz</h3><p>Süresinde itiraz üzerine cevap aksinin ispatı gerekir. İİK m.89/4, şartları varsa m.338/1 uyarınca ceza ve ayrıca tazminat talebini düzenler. Her itiraz gerçeğe aykırı değildir; fatura bulunması tek başına cezai sorumluluk sonucu doğurmaz. Delilleri ve başvuru sürelerini somut dosyada inceleyin.</p>
+      <div className="reader-note" id="vergi-yazisi-karari">
+        <h3>İlgili yargı kararı: vergi dairesi yazısının delil değeri</h3>
+        <p><a href={case89}>Yargıtay 12. Hukuk Dairesi, 16.01.2020, E. 2019/13155, K. 2020/287 (bozma kararı) ↗</a></p>
+        <p>İİK m.89/4 kapsamındaki tazminat davasının dosyasında Yenibosna Vergi Dairesinin 29.06.2009 tarihli yazısı bulunuyordu. Yazıda üçüncü kişinin 2008/6 dönemine ilişkin mal alışı bildirimi (Form Ba) ile bu bildirimin sonradan düzeltilmesi yer alıyordu. Yargıtay, haciz ihbarnamesinin tebliğinden önce verilmiş Ba bildirimini, sonraki düzeltmeye rağmen mal teslimi için bir karine olarak değerlendirdi. Davanın tümden reddini isabetsiz bularak kararı bozdu.</p>
+        <p>Kararda ispat yükünün alacaklıda olduğu ve tazminat için ihbarnamenin tebliği tarihinde haczedilebilir, muaccel bir alacağın bulunması gerektiği vurgulanır. Karar, 2024’te kaldırılan eski Ba-Bs sistemine ilişkindir. Yazının doğrudan hangi mercie gönderildiği veya borçlunun son elektronik satış faturası tarihinin bildirildiği karardan anlaşılmamaktadır. Günümüzde üçüncü kişilerin elektronik fatura kayıtlarına doğrudan erişim hakkı sağladığı ileri sürülemez.</p>
+      </div>
       <h3>Mevcut ilişkiye dayanan doğacak alacaklar</h3><p>Henüz muaccel olmayan mevcut alacak ile ileride doğması beklenen alacağı ayırın. Devam eden sözleşmeden doğacak alacak için ilişkinin varlığını, alacağın türünü ve belirlenebilirliğini ortaya koyun; uygun haciz işlemini ayrıca değerlendirin. Sadece gelecekte iş yapılabileceği ihtimaliyle bütün muhtemel alacakları kapsayan talep kurmayın. İhbarname ile haciz müzekkeresinin sonuçlarının aynı olduğu varsayılmamalıdır.</p>
       <p><a href={iik}>İİK m.19, 85, 89 ve 338 ↗</a> · Bu rehbere birincil kaynaktan tam metni ve künyesi doğrulanamayan Yargıtay kararları eklenmemiştir.</p>
     </section>
